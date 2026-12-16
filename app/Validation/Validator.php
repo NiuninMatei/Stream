@@ -54,9 +54,10 @@ final class Validator
      */
     private function textValue(array $data, string $field): string
     {
-        // Un tablou trimis intenționat (body[]=x) devine '', ca nicio regulă să nu primească altceva decât text.
+        // Un tablou trimis intenționat (body[]=x) sau octeți care nu formează UTF-8 valid devin '',
+        // ca nicio regulă să nu primească altceva decât text, iar baza de date să nu refuze valoarea.
         $value = $data[$field] ?? '';
-        if (!is_string($value)) {
+        if (!is_string($value) || !mb_check_encoding($value, 'UTF-8')) {
             return '';
         }
 
