@@ -15,6 +15,9 @@ use App\Support\Slugger;
  */
 final class GenreAdminService
 {
+    /** Lungimea coloanei genres.slug, aceeași limită ca în GameFilter. */
+    private const SLUG_MAX_LENGTH = 60;
+
     public function __construct(private readonly GenreRepositoryInterface $genres)
     {
     }
@@ -67,6 +70,11 @@ final class GenreAdminService
         $slug = Slugger::slugify($name);
         if ($slug === '') {
             throw new ValidationException(['name' => 'Numele genului trebuie să conțină litere sau cifre.']);
+        }
+
+        // Unele litere se extind la transformare („İ” devine „i-”), deci slug-ul poate depăși coloana.
+        if (strlen($slug) > self::SLUG_MAX_LENGTH) {
+            throw new ValidationException(['name' => 'Numele genului este prea lung.']);
         }
 
         // Și slug-ul trebuie să fie unic: „Acțiune” și „Actiune” ar avea aceeași adresă în catalog.
