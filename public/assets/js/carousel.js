@@ -4,7 +4,7 @@
  * - redarea automată (data-carousel-autoplay, în milisecunde), cu pauză la hover, la focus
  *   și când fila nu este vizibilă; butonul [data-carousel-toggle] o oprește sau o pornește;
  * - fără JavaScript pista rămâne derulabilă cu scroll-snap, iar controalele rămân ascunse.
- * Starea se exprimă doar prin atribute (aria-current, hidden), niciodată prin stiluri (CSP).
+ * Starea se exprimă doar prin atribute (aria-current, hidden, inert), niciodată prin stiluri (CSP).
  */
 (() => {
   'use strict';
@@ -33,6 +33,13 @@
       } else {
         dot.removeAttribute('aria-current');
       }
+    });
+  };
+
+  // Diapozitivele nevăzute devin inert: tasta Tab nu mai trece prin legăturile lor până la controale.
+  const markCurrentSlide = (slides, index) => {
+    slides.forEach((slide, i) => {
+      slide.inert = i !== index;
     });
   };
 
@@ -92,12 +99,14 @@
       current = (index + count) % count;
       track.scrollTo({ left: slides[current].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
       markCurrentDot(dots, current);
+      markCurrentSlide(slides, current);
     };
     const next = () => goTo(current + 1);
     const previous = () => goTo(current - 1);
 
     controls.hidden = false;
     markCurrentDot(dots, current);
+    markCurrentSlide(slides, current);
 
     root.querySelector('[data-carousel-prev]')?.addEventListener('click', previous);
     root.querySelector('[data-carousel-next]')?.addEventListener('click', next);
@@ -120,6 +129,7 @@
       scrollTimer = window.setTimeout(() => {
         current = Math.round(track.scrollLeft / track.clientWidth);
         markCurrentDot(dots, current);
+        markCurrentSlide(slides, current);
       }, SCROLL_SETTLE_MS);
     });
 
