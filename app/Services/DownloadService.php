@@ -99,7 +99,7 @@ final class DownloadService
             'Dezvoltator: ' . $game->developer,
             'Editor: ' . $game->publisher,
             '',
-            'Stream este un proiect de semestru: jocul este fictiv, iar pachetul conține doar acest fișier și licența.',
+            'Stream este un proiect de facultate: jocul este fictiv, iar pachetul conține doar acest fișier și licența.',
             '',
         ]);
     }

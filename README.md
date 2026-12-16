@@ -1,6 +1,6 @@
 # Stream
 
-Stream este un magazin web de jocuri fictive, realizat ca proiect de semestru la disciplina „Dezvoltarea aplicațiilor WEB”.
+Stream este un magazin web de jocuri fictive, realizat ca proiect de facultate la disciplina „Dezvoltarea aplicațiilor WEB”.
 
 Vizitatorul răsfoiește catalogul (căutare, filtre, sortare, paginare) și vede pagina fiecărui joc: galerie tip carusel, descriere, cerințe de sistem, fragment din coloana sonoră și recenzii. Utilizatorul autentificat are coș, portofel simulat, bibliotecă (descărcarea unui pachet ZIP și rambursare în 14 zile dacă jocul nu a fost descărcat), listă de dorințe, recenzii, istoricul comenzilor și pagina contului. Administratorul are un panou cu statistici și administrează jocurile (cu încărcare de imagini și audio), genurile și utilizatorii, vede toate comenzile și poate șterge orice recenzie.
 

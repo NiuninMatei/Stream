@@ -17,14 +17,14 @@ $depositsText = ($depositAmounts === [] ? '' : implode(', ', $depositAmounts) . 
 <div class="container">
   <header class="page-header">
     <h1 class="page-header__title"><?= e($title) ?></h1>
-    <p class="page-header__subtitle">Un magazin de jocuri digitale, construit ca proiect de semestru.</p>
+    <p class="page-header__subtitle">Un magazin de jocuri digitale, construit ca proiect de facultate.</p>
   </header>
 
   <div class="prose">
     <section>
       <h2>Ce este Stream</h2>
       <p>
-        Stream este proiectul de semestru la disciplina „Dezvoltarea aplicațiilor WEB”: un magazin
+        Stream este un proiect de facultate la disciplina „Dezvoltarea aplicațiilor WEB”: un magazin
         de jocuri digitale în care poți răsfoi catalogul, cumpăra jocuri, le poți descărca din bibliotecă
         și poți scrie recenzii. Toate jocurile sunt fictive, iar plățile sunt simulate.
       </p>

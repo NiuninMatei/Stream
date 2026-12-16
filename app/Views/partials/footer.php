@@ -17,7 +17,7 @@
         <li><a href="<?= e(url('/health')) ?>">Starea aplicației</a></li>
       </ul>
     </nav>
-    <p class="site-footer__note">Stream este un proiect de semestru la disciplina „Dezvoltarea aplicațiilor WEB”. Toate jocurile sunt fictive, iar plățile sunt simulate.</p>
+    <p class="site-footer__note">Stream este un proiect de facultate la disciplina „Dezvoltarea aplicațiilor WEB”. Toate jocurile sunt fictive, iar plățile sunt simulate.</p>
     <p class="site-footer__copy">© 2026 Stream</p>
   </div>
 </footer>
