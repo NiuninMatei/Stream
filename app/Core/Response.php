@@ -99,7 +99,7 @@ final class Response
 
     public function send(): void
     {
-        // Nu dezvăluim versiunea PHP (regula 39); antetul Server ține de configurarea Apache.
+        // Nu dezvăluim versiunea PHP, ca un atacator să nu afle ce vulnerabilități să încerce; antetul Server ține de configurarea Apache.
         header_remove('X-Powered-By');
         http_response_code($this->status);
         foreach ($this->headers as $name => $value) {

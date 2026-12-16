@@ -36,7 +36,7 @@ final class PageController extends Controller
 
     public function health(): Response
     {
-        // Răspunsul nu conține versiuni, căi sau configurare (12, regula 39).
+        // Răspunsul nu conține versiuni, căi sau configurare: nu dezvăluim detalii despre server.
         $isDatabaseAvailable = $this->database->isAvailable();
 
         return Response::json(

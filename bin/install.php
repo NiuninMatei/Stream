@@ -18,7 +18,7 @@ const CONNECT_TIMEOUT_SECONDS = 3;
 const DATABASE_NAME_PATTERN = '/^[A-Za-z0-9_]+$/';
 const APP_URL = 'http://localhost/stream/';
 
-/** Conturile demo afișate la final (13.1). */
+/** Conturile demo afișate la final (vezi README, „Conturi demo”). */
 const DEMO_ACCOUNTS = [
     'admin@stream.test / admin1234 (administrator)',
     'jucator@stream.test / parola1234',
