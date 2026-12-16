@@ -45,13 +45,13 @@
             <td class="table__actions table__actions--row">
               <form class="form--inline" method="post" action="<?= e(url('/admin/users/' . $user->id . '/role')) ?>">
                 <?= csrf_field() ?>
-                <label class="visually-hidden" for="user-role-<?= e($user->id) ?>">Rolul lui <?= e($user->username) ?></label>
+                <label class="visually-hidden" for="user-role-<?= e($user->id) ?>">Rolul utilizatorului <?= e($user->username) ?></label>
                 <select class="form__input form__select" id="user-role-<?= e($user->id) ?>" name="role">
                   <?php foreach ($roles as $role): ?>
                     <option value="<?= e($role->value) ?>"<?php if ($role === $user->role): ?> selected<?php endif; ?>><?= e($role->label()) ?></option>
                   <?php endforeach; ?>
                 </select>
-                <button type="submit" class="btn btn--secondary btn--small">Salvează<span class="visually-hidden"> rolul lui <?= e($user->username) ?></span></button>
+                <button type="submit" class="btn btn--secondary btn--small">Salvează<span class="visually-hidden"> rolul utilizatorului <?= e($user->username) ?></span></button>
               </form>
             </td>
           <?php endif; ?>
@@ -69,7 +69,7 @@
               <span class="text-muted">Contul tău</span>
             <?php elseif ($user->isActive): ?>
               <form method="post" action="<?= e(url('/admin/users/' . $user->id . '/status')) ?>"
-                    data-confirm="Dezactivezi contul lui <?= e($user->username) ?>?">
+                    data-confirm="Dezactivezi contul utilizatorului „<?= e($user->username) ?>”?">
                 <?= csrf_field() ?>
                 <input type="hidden" name="is_active" value="0">
                 <button type="submit" class="btn btn--danger btn--small">Dezactivează</button>

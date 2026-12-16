@@ -47,7 +47,7 @@ final class UserAdminController extends AdminController
         try {
             $target = $this->userAdminService->changeRole($this->admin(), $id, $role);
             // Rolul nou vine din $role: $target este starea de dinainte de modificare.
-            $this->flashSuccess(sprintf('Rolul lui %s este acum „%s”.', $target->username, $role->label()));
+            $this->flashSuccess(sprintf('Rolul utilizatorului „%s” este acum „%s”.', $target->username, $role->label()));
         } catch (DomainRuleException $exception) {
             $this->flashError($exception->getMessage());
         }
@@ -65,7 +65,7 @@ final class UserAdminController extends AdminController
 
         try {
             $target = $this->userAdminService->setActive($this->admin(), $id, $isActive);
-            $message = $isActive ? 'Contul lui %s a fost activat.' : 'Contul lui %s a fost dezactivat.';
+            $message = $isActive ? 'Contul utilizatorului „%s” a fost activat.' : 'Contul utilizatorului „%s” a fost dezactivat.';
             $this->flashSuccess(sprintf($message, $target->username));
         } catch (DomainRuleException $exception) {
             $this->flashError($exception->getMessage());

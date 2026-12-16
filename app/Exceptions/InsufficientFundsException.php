@@ -16,6 +16,6 @@ final class InsufficientFundsException extends AppException
 
     protected function defaultMessage(): string
     {
-        return 'Fonduri insuficiente în portofel. Adaugă bani pentru a finaliza comanda.';
+        return 'Fonduri insuficiente în portofel. Adaugă fonduri pentru a finaliza comanda.';
     }
 }

@@ -14,7 +14,6 @@
         <?php if ($currentUser !== null): ?>
           <li><a href="<?= e(url('/orders')) ?>">Comenzile mele</a></li>
         <?php endif; ?>
-        <li><a href="<?= e(url('/health')) ?>">Starea aplicației</a></li>
       </ul>
     </nav>
     <p class="site-footer__note">Stream este un proiect de facultate la disciplina „Dezvoltarea aplicațiilor WEB”. Toate jocurile sunt fictive, iar plățile sunt simulate.</p>

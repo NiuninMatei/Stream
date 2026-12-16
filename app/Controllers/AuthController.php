@@ -52,7 +52,7 @@ final class AuthController extends Controller
                     new MaxLength(self::USERNAME_MAX_LENGTH),
                     new Matches(
                         self::USERNAME_PATTERN,
-                        '„%s” poate conține doar litere fără diacritice, cifre și caracterele _ . -',
+                        '„%s” poate conține doar litere fără diacritice, cifre și caracterele „_”, „.” și „-”.',
                     ),
                 ],
                 'email' => $this->emailRules(),

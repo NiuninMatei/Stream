@@ -39,7 +39,7 @@
       <thead>
         <tr>
           <th scope="col">Nume</th>
-          <th scope="col">Slug</th>
+          <th scope="col">Adresa (slug)</th>
           <th scope="col" class="table__num">Jocuri</th>
           <th scope="col">Acțiuni</th>
         </tr>

@@ -31,7 +31,7 @@ $recommendation = old('is_recommended', $userReview === null ? '' : ($userReview
          alt="Imagine din jocul <?= e($game->title) ?>" width="1280" height="720">
     <div class="game-hero__content">
       <h1 class="game-hero__title"><?= e($game->title) ?></h1>
-      <p class="game-hero__developer"><?= e($game->developer . ' · ' . $game->publisher) ?></p>
+      <p class="game-hero__developer"><?= e($game->developer === $game->publisher ? $game->developer : $game->developer . ' · ' . $game->publisher) ?></p>
       <?php if ($genres !== []): ?>
         <ul class="tag-list" aria-label="Genuri">
           <?php foreach ($genres as $genre): ?>

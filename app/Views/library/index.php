@@ -32,7 +32,7 @@
                alt="Coperta jocului <?= e($game->title) ?>" width="120" height="160" loading="lazy">
           <div class="library-item__body">
             <h2 class="library-item__title"><a href="<?= e(url('/games/' . $game->slug)) ?>"><?= e($game->title) ?></a></h2>
-            <p class="library-item__meta">Adăugat pe <?= e(format_date($item->acquiredAt)) ?> · Plătit <?= e(format_price($item->paidCents)) ?></p>
+            <p class="library-item__meta">Adăugat pe <?= e(format_date($item->acquiredAt)) ?> · <?= e($item->paidCents === 0 ? 'Gratuit' : 'Plătit ' . format_money($item->paidCents)) ?></p>
             <?php if (!$game->isPublished): ?>
               <span class="badge badge--muted">Retras din magazin</span>
             <?php endif; ?>
