@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Contracts\GameRepositoryInterface;
+use App\Contracts\LibraryRepositoryInterface;
 use App\Core\HttpContext;
 use App\Core\Response;
 use App\Exceptions\NotFoundException;
@@ -23,20 +24,28 @@ final class ReviewController extends Controller
     public function __construct(
         HttpContext $http,
         private readonly GameRepositoryInterface $games,
+        private readonly LibraryRepositoryInterface $library,
         private readonly ReviewService $reviewService,
     ) {
         parent::__construct($http);
     }
 
     /**
-     * @throws NotFoundException jocul nu există
+     * @throws NotFoundException jocul nu există sau este retras și utilizatorul nu îl vede
      */
     public function save(string $slug): Response
     {
+        $user = $this->requireUser();
         $game = $this->games->findBySlug($slug) ?? throw new NotFoundException();
+
+        // Aceeași regulă ca pagina jocului: un joc retras nu se confirmă celor care nu îl văd.
+        if (!$game->isVisibleTo($this->library->owns($user->id, $game->id), $user->isAdmin())) {
+            throw new NotFoundException();
+        }
+
         $data = $this->validate(
             [
-                'is_recommended' => [new Required(), new InList(['0', '1'])],
+                'is_recommended' => [new Required(), new InList(self::BOOLEAN_VALUES)],
                 'body' => [
                     new Required(),
                     new MinLength(ReviewService::MIN_BODY_LENGTH),
@@ -48,7 +57,7 @@ final class ReviewController extends Controller
 
         try {
             $isNew = $this->reviewService->save(
-                $this->requireUser()->id,
+                $user->id,
                 $game->id,
                 $data['is_recommended'] === '1',
                 $data['body'],

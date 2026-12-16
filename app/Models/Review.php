@@ -45,4 +45,10 @@ final readonly class Review
     {
         return $this->updatedAt > $this->createdAt;
     }
+
+    /** Recenzia o poate șterge autorul ei sau un administrator. */
+    public function canBeDeletedBy(User $user): bool
+    {
+        return $this->userId === $user->id || $user->isAdmin();
+    }
 }

@@ -61,7 +61,7 @@ final class GameController extends Controller
         ]);
     }
 
-    /** Starea casetei de cumpărare: 'guest' | 'owned' | 'in_cart' | 'available'. */
+    /** Starea casetei de cumpărare: 'guest' | 'owned' | 'unavailable' | 'in_cart' | 'available'. */
     private function purchaseState(?User $user, Game $game, bool $owns): string
     {
         if ($user === null) {
@@ -70,6 +70,11 @@ final class GameController extends Controller
 
         if ($owns) {
             return 'owned';
+        }
+
+        // Un joc retras (vizibil aici doar administratorului) nu mai poate fi pus în coș.
+        if (!$game->isPublished) {
+            return 'unavailable';
         }
 
         return $this->carts->contains($user->id, $game->id) ? 'in_cart' : 'available';

@@ -139,6 +139,8 @@ $recommendation = old('is_recommended', $userReview === null ? '' : ($userReview
         <?php elseif ($purchaseState === 'in_cart'): ?>
           <p class="purchase-box__state badge badge--accent">În coș</p>
           <a class="btn btn--primary btn--block" href="<?= e(url('/cart')) ?>">Vezi coșul</a>
+        <?php elseif ($purchaseState === 'unavailable'): ?>
+          <p class="purchase-box__state badge badge--muted">Retras din magazin</p>
         <?php else: ?>
           <form method="post" action="<?= e(url('/cart/add')) ?>">
             <?= csrf_field() ?>
@@ -173,7 +175,7 @@ $recommendation = old('is_recommended', $userReview === null ? '' : ($userReview
     <?php if ($canReview): ?>
       <form class="form review-form" method="post" action="<?= e(url($gamePath . '/reviews')) ?>">
         <?= csrf_field() ?>
-        <fieldset class="form__fieldset">
+        <fieldset class="form__fieldset"<?php if (field_error('is_recommended') !== null): ?> aria-describedby="is_recommended-error"<?php endif; ?>>
           <legend class="form__legend">Recomanzi jocul?</legend>
           <div class="form__checks">
             <label class="form__check" for="is-recommended-yes">
@@ -186,7 +188,7 @@ $recommendation = old('is_recommended', $userReview === null ? '' : ($userReview
             </label>
           </div>
           <?php if (field_error('is_recommended') !== null): ?>
-            <p class="form__error"><?= e(field_error('is_recommended')) ?></p>
+            <p class="form__error" id="is_recommended-error"><?= e(field_error('is_recommended')) ?></p>
           <?php endif; ?>
         </fieldset>
 
@@ -220,7 +222,7 @@ $recommendation = old('is_recommended', $userReview === null ? '' : ($userReview
                 <time class="review__date" datetime="<?= e($review->createdAt->format('Y-m-d')) ?>"><?= e(format_date($review->createdAt) . ($review->isEdited() ? ' (editată)' : '')) ?></time>
               </header>
               <p class="review__body"><?= nl2br(e($review->body)) ?></p>
-              <?php if ($currentUser !== null && ($currentUser->id === $review->userId || $currentUser->isAdmin())): ?>
+              <?php if ($currentUser !== null && $review->canBeDeletedBy($currentUser)): ?>
                 <div class="review__actions">
                   <form class="form--inline" method="post" action="<?= e(url('/reviews/' . $review->id . '/delete')) ?>"
                         data-confirm="Ștergi această recenzie?">

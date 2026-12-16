@@ -60,7 +60,7 @@ final class ReviewService
     {
         $review = $this->reviews->findById($reviewId) ?? throw new NotFoundException();
 
-        if ($review->userId !== $actor->id && !$actor->isAdmin()) {
+        if (!$review->canBeDeletedBy($actor)) {
             throw new ForbiddenException();
         }
 
