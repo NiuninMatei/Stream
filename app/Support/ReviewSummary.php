@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Support;
 
 /**
- * Rezumatul recenziilor unui joc: câte sunt, câte recomandă și eticheta potrivită.
+ * Rezumatul recenziilor unui joc: câte sunt, câți jucători l-au apreciat și eticheta potrivită.
  */
 final readonly class ReviewSummary
 {
@@ -40,10 +40,10 @@ final readonly class ReviewSummary
         $percent = $this->percentPositive();
 
         return match (true) {
-            $percent >= self::VERY_POSITIVE_PERCENT => 'Foarte pozitive',
-            $percent >= self::POSITIVE_PERCENT => 'Majoritar pozitive',
-            $percent >= self::MIXED_PERCENT => 'Mixte',
-            default => 'Majoritar negative',
+            $percent >= self::VERY_POSITIVE_PERCENT => 'Excelent primit',
+            $percent >= self::POSITIVE_PERCENT => 'Bine primit',
+            $percent >= self::MIXED_PERCENT => 'Păreri împărțite',
+            default => 'Slab primit',
         };
     }
 }

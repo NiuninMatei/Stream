@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 final class ReviewSummaryTest extends TestCase
 {
-    #[TestDox('Calculează procentul de recomandări și eticheta')]
+    #[TestDox('Calculează procentul de aprecieri și eticheta')]
     public function testCalculatesPercentAndLabel(): void
     {
         // Arrange: câte un rezumat pentru fiecare prag al etichetei
@@ -29,7 +29,7 @@ final class ReviewSummaryTest extends TestCase
         // Assert
         $this->assertSame([0, 80, 67, 40, 25], $percents);
         $this->assertSame(
-            ['Fără recenzii', 'Foarte pozitive', 'Majoritar pozitive', 'Mixte', 'Majoritar negative'],
+            ['Fără recenzii', 'Excelent primit', 'Bine primit', 'Păreri împărțite', 'Slab primit'],
             $labels,
         );
         $this->assertFalse($summaries[0]->hasReviews());

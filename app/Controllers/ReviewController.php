@@ -52,7 +52,7 @@ final class ReviewController extends Controller
                     new MaxLength(ReviewService::MAX_BODY_LENGTH),
                 ],
             ],
-            ['is_recommended' => 'Recomandarea', 'body' => 'Textul recenziei'],
+            ['is_recommended' => 'Părerea ta', 'body' => 'Textul recenziei'],
         );
 
         try {

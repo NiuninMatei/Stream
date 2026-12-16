@@ -168,7 +168,7 @@ $recommendation = old('is_recommended', $userReview === null ? '' : ($userReview
     <?php if ($summary->hasReviews()): ?>
       <p class="review-summary">
         <span class="review-summary__label"><?= e($summary->label()) ?></span>
-        <span class="review-summary__percent"><?= e($summary->percentPositive() . '% din ' . $summary->total . ($summary->total === 1 ? ' recenzie' : ' recenzii') . ' recomandă jocul') ?></span>
+        <span class="review-summary__percent"><?= e($summary->percentPositive() . '% dintre jucători au apreciat jocul (' . $summary->total . ($summary->total === 1 ? ' recenzie)' : ' recenzii)')) ?></span>
       </p>
     <?php endif; ?>
 
@@ -176,15 +176,15 @@ $recommendation = old('is_recommended', $userReview === null ? '' : ($userReview
       <form class="form review-form" method="post" action="<?= e(url($gamePath . '/reviews')) ?>">
         <?= csrf_field() ?>
         <fieldset class="form__fieldset"<?php if (field_error('is_recommended') !== null): ?> aria-describedby="is_recommended-error"<?php endif; ?>>
-          <legend class="form__legend">Recomanzi jocul?</legend>
+          <legend class="form__legend">Ți-a plăcut jocul?</legend>
           <div class="form__checks">
             <label class="form__check" for="is-recommended-yes">
               <input id="is-recommended-yes" name="is_recommended" type="radio" value="1" required<?php if ($recommendation === '1'): ?> checked<?php endif; ?>>
-              Recomand
+              Da, mi-a plăcut
             </label>
             <label class="form__check" for="is-recommended-no">
               <input id="is-recommended-no" name="is_recommended" type="radio" value="0" required<?php if ($recommendation === '0'): ?> checked<?php endif; ?>>
-              Nu recomand
+              Nu mi-a plăcut
             </label>
           </div>
           <?php if (field_error('is_recommended') !== null): ?>
@@ -218,7 +218,7 @@ $recommendation = old('is_recommended', $userReview === null ? '' : ($userReview
             <article class="review">
               <header class="review__header">
                 <span class="review__author"><?= e($review->username) ?></span>
-                <span class="<?= e($review->isRecommended ? 'review__verdict review__verdict--positive' : 'review__verdict review__verdict--negative') ?>"><?= e($review->isRecommended ? 'Recomandă' : 'Nu recomandă') ?></span>
+                <span class="<?= e($review->isRecommended ? 'review__verdict review__verdict--positive' : 'review__verdict review__verdict--negative') ?>"><?= e($review->isRecommended ? 'I-a plăcut' : 'Nu i-a plăcut') ?></span>
                 <time class="review__date" datetime="<?= e($review->createdAt->format('Y-m-d')) ?>"><?= e(format_date($review->createdAt) . ($review->isEdited() ? ' (editată)' : '')) ?></time>
               </header>
               <p class="review__body"><?= nl2br(e($review->body)) ?></p>
