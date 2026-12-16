@@ -1,0 +1,195 @@
+/*
+ * carousel.css: caruselul refolosit pe pagina principală (.carousel--hero) și în galeria jocului
+ * (.carousel--gallery). Fără JavaScript pista se derulează orizontal cu scroll-snap; carousel.js
+ * scoate atributul hidden de pe controale și exprimă starea doar prin atribute (aria-current, hidden).
+ */
+
+.carousel {
+  position: relative;
+}
+
+.carousel__viewport {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: none;
+}
+
+/* Bara de derulare ascunsă și în browserele bazate pe WebKit (scrollbar-width nu ajunge acolo peste tot). */
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Viewport-ul taie tot ce iese din el, deci conturul de focus al pistei se desenează în interior. */
+.carousel__track:focus-visible {
+  outline-offset: -3px;
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.carousel__image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Textul diapozitivului: sub imagine pe telefon, peste imagine de la 900 px. */
+.carousel__caption {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+}
+
+.carousel__caption-title {
+  margin-bottom: 0;
+  font-size: var(--font-size-xl);
+}
+
+.carousel__caption-text {
+  display: -webkit-box;
+  max-width: 60ch;
+  margin-bottom: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* Controalele: butoanele anterior / următor, punctele și butonul de pauză. */
+
+.carousel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.carousel__button,
+.carousel__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.carousel__toggle {
+  font-size: var(--font-size-sm);
+}
+
+.carousel__button:hover,
+.carousel__toggle:hover {
+  border-color: var(--color-accent-start);
+  background-color: var(--color-surface-hover);
+}
+
+.carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Punctul se vede mic, dar zona de clic are 32 × 44 px (degetul nu ratează pe telefon). */
+.carousel__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border);
+  transition: width var(--transition-fast), background-color var(--transition-fast);
+}
+
+.carousel__dot:hover::before {
+  background-color: var(--color-text-muted);
+}
+
+.carousel__dot[aria-current="true"]::before {
+  width: 24px;
+  background-image: var(--gradient-accent);
+}
+
+/* Ecran lat: pe pagina principală textul stă peste imagine, pe un degrade spre fundal. */
+
+@media (min-width: 900px) {
+  .carousel--hero .carousel__caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: var(--space-8) var(--space-7) var(--space-6);
+    background-image: linear-gradient(to top, var(--color-bg) 20%, transparent);
+  }
+
+  .carousel--hero .carousel__caption-title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .carousel--hero .carousel__caption-text {
+    color: var(--color-text);
+    font-size: var(--font-size-lg);
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .carousel--hero .price {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track {
+    scroll-behavior: auto;
+  }
+
+  .carousel__dot::before {
+    transition: none;
+  }
+}
