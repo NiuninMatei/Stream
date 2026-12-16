@@ -17,5 +17,5 @@
     <path d="M8 22c6-6 10 6 16 0s10 6 16 0" fill="none" stroke="#0B1020" stroke-width="3" stroke-linecap="round"/>
     <path d="M8 28c6-6 10 6 16 0s10 6 16 0" fill="none" stroke="#0B1020" stroke-width="3" stroke-linecap="round"/>
   </svg>
-  <span class="logo__text">STREAM</span>
+  <span class="logo__text">Stream</span>
 </span>
