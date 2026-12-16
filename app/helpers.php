@@ -94,6 +94,11 @@ function format_amount(int $cents): string
     return Money::formatAmount($cents);
 }
 
+function format_whole_amount(int $cents): string
+{
+    return Money::formatWholeUnits($cents);
+}
+
 function format_date(DateTimeInterface $date, bool $withTime = false): string
 {
     return $date->format($withTime ? 'd.m.Y, H:i' : 'd.m.Y');

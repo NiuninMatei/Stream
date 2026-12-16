@@ -34,7 +34,7 @@
           <?php foreach ($allowedDepositsCents as $amountCents): ?>
             <label class="deposit-option">
               <input class="deposit-option__input" type="radio" name="amount"
-                     value="<?= e(intdiv($amountCents, App\Support\Money::CENTS_PER_UNIT)) ?>" required>
+                     value="<?= e(format_whole_amount($amountCents)) ?>" required>
               <span class="deposit-option__label"><?= e(format_money($amountCents)) ?></span>
             </label>
           <?php endforeach; ?>

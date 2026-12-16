@@ -67,9 +67,6 @@ final class WalletController extends Controller
      */
     private function allowedAmounts(): array
     {
-        return array_map(
-            static fn (int $cents): string => (string) intdiv($cents, Money::CENTS_PER_UNIT),
-            WalletPolicy::ALLOWED_DEPOSITS_CENTS,
-        );
+        return array_map(Money::formatWholeUnits(...), WalletPolicy::ALLOWED_DEPOSITS_CENTS);
     }
 }

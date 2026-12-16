@@ -39,6 +39,12 @@ final class Money
         return self::sign($cents) . intdiv($abs, self::CENTS_PER_UNIT) . ',' . self::decimals($abs);
     }
 
+    /** 25000 → „250”: numai lei întregi, pentru sumele fixe fără bani (depunerile din portofel). */
+    public static function formatWholeUnits(int $cents): string
+    {
+        return (string) intdiv($cents, self::CENTS_PER_UNIT);
+    }
+
     /**
      * „129,99” sau „129.99” → 12999; „129” → 12900; „129,9” → 12990.
      *

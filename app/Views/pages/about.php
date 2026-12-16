@@ -10,10 +10,7 @@
  * @var int $refundDays
  */
 // „20, 50, 100 sau 250 lei”: sumele în lei întregi, ultima legată prin „sau”.
-$depositAmounts = array_map(
-    static fn (int $cents): string => (string) intdiv($cents, App\Support\Money::CENTS_PER_UNIT),
-    $allowedDepositsCents,
-);
+$depositAmounts = array_map(static fn (int $cents): string => format_whole_amount($cents), $allowedDepositsCents);
 $lastDeposit = array_pop($depositAmounts);
 $depositsText = ($depositAmounts === [] ? '' : implode(', ', $depositAmounts) . ' sau ') . $lastDeposit . ' lei';
 ?>
