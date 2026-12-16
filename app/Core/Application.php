@@ -95,7 +95,7 @@ final class Application
             return;
         }
 
-        // La prezentare avertismentul se scrie în jurnal, iar pagina continuă.
+        // Cu APP_DEBUG=false avertismentul se scrie în jurnal, iar pagina continuă.
         ini_set('log_errors', '1');
         ini_set('error_log', $config->storagePath() . ErrorHandler::LOG_FILE);
     }

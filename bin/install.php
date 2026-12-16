@@ -183,7 +183,7 @@ say("Baza „{$databaseName}”: {$schemaCount} instrucțiuni din schema.sql și
 ensureDirectory($root . '/storage/logs');
 ensureDirectory($root . '/public/uploads');
 
-say('Gata. Deschide ' . APP_URL);
+say('Gata. Adresa implicită, după pașii 5 și 6 din README: ' . APP_URL);
 say('Conturi demo:');
 foreach (DEMO_ACCOUNTS as $account) {
     say('  ' . $account);

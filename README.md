@@ -2,6 +2,8 @@
 
 Stream este un magazin web de jocuri fictive, realizat ca proiect de facultate la disciplina „Dezvoltarea aplicațiilor WEB”.
 
+Depozitul public: <https://github.com/NiuninMatei/Stream>
+
 Vizitatorul răsfoiește catalogul (căutare, filtre, sortare, paginare) și vede pagina fiecărui joc: galerie tip carusel, descriere, cerințe de sistem, fragment din coloana sonoră și recenzii. Utilizatorul autentificat are coș, portofel simulat, bibliotecă (descărcarea unui pachet ZIP și rambursare în 14 zile dacă jocul nu a fost descărcat), listă de dorințe, recenzii, istoricul comenzilor și pagina contului. Administratorul are un panou cu statistici și administrează jocurile (cu încărcare de imagini și audio), genurile și utilizatorii, vede toate comenzile și poate șterge orice recenzie.
 
 Toate jocurile sunt fictive, iar plățile sunt simulate: nu se folosește niciun card și nu se transferă bani reali.
@@ -12,13 +14,13 @@ Tehnologii: PHP 8.2 fără framework, MySQL (MariaDB din XAMPP), HTML, CSS scris
 
 ## Cerințe
 
-- XAMPP 8.2.12 (PHP 8.2.12, Apache, MariaDB 10.4), cu extensiile `pdo_mysql`, `mbstring`, `fileinfo` și `zip` active (sunt active implicit);
+- XAMPP 8.2.12 (PHP 8.2.12, Apache, MariaDB 10.4), cu extensiile `pdo_mysql`, `mbstring`, `fileinfo` și `zip` active. Primele trei sunt active implicit; `zip` nu este: în `C:\xampp\php\php.ini` se caută rândul `;extension=zip`, se șterge `;` din fața lui, se salvează fișierul și se repornește Apache din XAMPP Control Panel;
 - Composer 2;
 - comanda `php` disponibilă în terminal (de exemplu din „Shell” în XAMPP Control Panel sau cu `C:\xampp\php` adăugat în `PATH`).
 
 ## Instalare pe XAMPP
 
-Comenzile se rulează din folderul proiectului (rădăcina depozitului clonat). Mai jos, `<calea-proiectului>` este calea completă a acestui folder.
+Comenzile se rulează din folderul proiectului: folderul `Stream` din arhivă, după dezarhivare, ori depozitul clonat cu `git clone https://github.com/NiuninMatei/Stream.git`. Mai jos, `<calea-proiectului>` este calea completă a acestui folder.
 
 1. Pornește **Apache** și **MySQL** din XAMPP Control Panel.
 2. Instalează dependențele (o singură dată, cere internet):
@@ -33,21 +35,25 @@ Comenzile se rulează din folderul proiectului (rădăcina depozitului clonat). 
    copy .env.example .env
    ```
 
-   Valorile implicite se potrivesc cu XAMPP: baza `stream`, utilizatorul `root` fără parolă, portul `3306`. Dacă MySQL-ul tău are alt port sau o parolă, modifică `DB_PORT`, `DB_USER` și `DB_PASS`. Pasul se poate sări: scriptul de la pasul 4 creează singur `.env` dacă lipsește.
+   Valorile implicite se potrivesc cu XAMPP: baza `stream`, utilizatorul `root` fără parolă, portul `3306`. Dacă serverul MySQL folosește alt port sau o parolă, ori dacă baza trebuie să aibă alt nume, se modifică `DB_PORT`, `DB_USER`, `DB_PASS`, respectiv `DB_NAME`. Pasul se poate sări: scriptul de la pasul 4 creează singur `.env` dacă lipsește.
 
-4. Instalează baza de date și datele demo. Scriptul verifică versiunea PHP și extensiile, completează în `.env` un `APP_KEY` aleator, creează baza `stream` și importă `database/schema.sql` și `database/seed.sql`. **Atenție:** instalarea recreează tabelele, deci datele existente se pierd.
+4. Instalează baza de date și datele demo. Scriptul verifică versiunea PHP și extensiile, completează în `.env` un `APP_KEY` aleator, creează baza din `DB_NAME` (implicit `stream`) și importă `database/schema.sql` și `database/seed.sql`. **Atenție:** instalarea recreează tabelele, deci datele existente se pierd.
 
    ```
    php bin/install.php
    ```
 
-5. Fă aplicația accesibilă prin Apache cu o joncțiune (în `cmd`; joncțiunile nu cer drepturi de administrator):
+5. Creează în `C:\xampp\htdocs` o joncțiune către folderul `public`, ca Apache să servească aplicația (în `cmd`; în PowerShell comanda se scrie după `cmd /c`; joncțiunile nu cer drepturi de administrator):
 
    ```
-   mklink /J C:\xampp\htdocs\stream <calea-proiectului>\public
+   mklink /J C:\xampp\htdocs\stream "<calea-proiectului>\public"
    ```
+
+   Numele joncțiunii (`stream`) dă adresa aplicației: `http://localhost/<nume>/`. Dacă Apache folosește alt port decât 80, adresa devine `http://localhost:<port>/stream/`.
 
 6. Deschide în browser: <http://localhost/stream/>
+
+   Adresa <http://localhost/stream/health> arată, în format JSON, starea aplicației și a conexiunii la baza de date.
 
 Calea de bază (`/stream`) se detectează automat. Aplicația merge și dacă proiectul întreg este copiat în `C:\xampp\htdocs` (fișierul `.htaccess` din rădăcină trimite cererile în `public/`). Dacă detectarea nu se potrivește unei instalări neobișnuite, calea se poate fixa în `.env`, prin `APP_BASE_PATH`.
 
@@ -69,7 +75,7 @@ Calea de bază (`/stream`) se detectează automat. Aplicația merge și dacă pr
 | `andreea`, `mihai`, `ioana`, `radu` | `<nume>@stream.test` | `parola1234` | utilizator | câte 3 jocuri și 3 recenzii |
 | `elena` | `elena@stream.test` | `parola1234` | utilizator | cont **dezactivat** (nu se poate autentifica) |
 
-După o demonstrație, `php bin/install.php` readuce datele demo la starea inițială.
+După o demonstrație, `php bin/install.php` readuce datele demo la starea inițială. Fișierele încărcate din administrare rămân în `public/uploads` și se pot șterge manual, în afară de `.gitkeep` și `.htaccess`.
 
 ## Rulare cu serverul încorporat PHP
 
@@ -79,9 +85,9 @@ Pentru dezvoltare, fără Apache (MySQL trebuie să ruleze):
 php -S 127.0.0.1:8000 -t public
 ```
 
-apoi <http://127.0.0.1:8000/>. Serverul încorporat ignoră fișierele `.htaccess`, deci se folosește doar pentru dezvoltare; prezentarea se face prin Apache.
+apoi <http://127.0.0.1:8000/>. Serverul încorporat ignoră fișierele `.htaccess`, deci se folosește doar pentru dezvoltare; în rest aplicația rulează prin Apache.
 
-În timpul dezvoltării, în `.env` se pune `APP_DEBUG=true`: avertismentele PHP devin excepții și paginile de eroare arată detaliile. La prezentare valoarea este `APP_DEBUG=false` (detaliile ajung doar în `storage/logs/app.log`).
+În timpul dezvoltării, în `.env` se pune `APP_DEBUG=true`: avertismentele PHP devin excepții și paginile de eroare arată detaliile. În mod obișnuit valoarea este `APP_DEBUG=false` (detaliile ajung doar în `storage/logs/app.log`).
 
 ## Teste
 
@@ -169,7 +175,7 @@ Fără argument, scriptul afișează modul de folosire și se oprește.
 
 ## Autori, resurse și licențe
 
-Autorul proiectului este Niunin Matei-Gabriel. Proiectul a fost scris cu asistentul AI Claude, dezvoltat de Anthropic, la cererea și sub îndrumarea autorului: autorul a ales tema și tehnologiile, a dat cerințele și a cerut corecturile, iar asistentul a proiectat aplicația și a scris codul, textele și resursele. Contribuția asistentului se vede în istoricul Git: commit-urile de cod au în mesaj rândul `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Rândul numește modelul care a condus lucrul; o mare parte din cod, din texte și din resurse a fost scrisă de Claude Opus 5.5, sub coordonarea lui. Cele două commit-uri cu imaginile și fragmentele muzicale ale jocurilor (`3f45664` și `b039d04`) nu au acest rând, deși și aceste resurse sunt făcute de asistent (vezi tabelul).
+Autorul proiectului este Niunin Matei-Gabriel. Proiectul a fost scris cu asistentul AI Claude, dezvoltat de Anthropic, la cererea și sub îndrumarea autorului: autorul a ales tema și tehnologiile, a dat cerințele și a cerut corecturile, iar asistentul a proiectat aplicația și a scris codul, textele și resursele. Contribuția asistentului se vede în istoricul Git: commit-urile de cod au în mesaj rândul `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Rândul numește modelul Claude Fable 5.2, care a coordonat lucrul; o mare parte din cod, din texte și din resurse a fost scrisă de modelul Claude Opus 5.5, la indicațiile lui Claude Fable 5.2. Cele două commit-uri cu imaginile și fragmentele muzicale ale jocurilor (`3f45664` și `b039d04`) nu au acest rând, deși și aceste resurse sunt făcute de asistent (vezi tabelul). Istoricul a fost înregistrat de asistent la sfârșitul fiecărei etape de lucru, când schimbările etapei au fost împărțite în commit-uri pe subiecte; de aceea commit-urile apar grupate în timp.
 
 ### Ce conține depozitul
 
@@ -177,7 +183,7 @@ Autorul proiectului este Niunin Matei-Gabriel. Proiectul a fost scris cu asisten
 |---|---|---|---|
 | Codul sursă (PHP, SQL, HTML, CSS, JavaScript, testele) | Claude (asistent AI, Anthropic), la cererea și sub îndrumarea autorului proiectului | scris direct | starea licenței e descrisă mai jos; nu conține cod preluat de la terți |
 | Textele: jocurile, studiourile și editorii fictivi, recenziile și conturile demo, textele interfeței | Claude (asistent AI, Anthropic) | scrise direct; `database/seed.sql` este generat din ele de `bin/build-seed.php` | text original; numele reale din cerințele de sistem (Windows, Intel Core, AMD Ryzen și Radeon, NVIDIA GeForce) sunt mărci ale deținătorilor lor, folosite doar ca să numească componentele |
-| Imaginile jocurilor: 18 coperți, 54 de capturi și 6 bannere (`public/assets/img/games`) | Claude (asistent AI, Anthropic) | desenate procedural de un program scris pentru acest proiect, în Python, cu NumPy și Pillow; titlurile de pe coperți sunt scrise cu fontul Bahnschrift (Microsoft Corporation), livrat cu Windows | fără imagini, texturi ori fotografii terțe; titlurile sunt randate ca pixeli cu fontul Bahnschrift, livrat cu Windows, iar fișierul fontului nu este în depozit. Pagina Microsoft „Font redistribution FAQ” tratează crearea de fișiere grafice ca pe tipărire și permite includerea în aplicații a imaginilor JPEG cu text făcute cu fonturile Windows, cu condiția ca produsul folosit să nu fie licențiat anume pentru uz casnic, de student ori necomercial (imaginile au fost făcute pe Windows 11 Pro) |
+| Imaginile jocurilor: 18 coperți, 54 de capturi și 6 bannere (`public/assets/img/games`) | Claude (asistent AI, Anthropic) | desenate procedural de un program scris pentru acest proiect, în Python, cu NumPy și Pillow; titlurile de pe coperți sunt scrise cu fontul Bahnschrift (Microsoft Corporation), livrat cu Windows | fără imagini, texturi ori fotografii terțe; fișierul fontului nu este în depozit. Pagina Microsoft „Font redistribution FAQ” tratează crearea de fișiere grafice ca pe tipărire și permite includerea în aplicații a imaginilor JPEG cu text făcute cu fonturile Windows, cu condiția ca produsul folosit să nu fie licențiat anume pentru uz casnic, de student ori necomercial (imaginile au fost făcute pe Windows 11 Pro) |
 | Sigla și faviconul (`public/assets/img/favicon.svg`, `app/Views/partials/logo.php`) | Claude (asistent AI, Anthropic) | SVG scris direct, ca text | fără resurse terțe |
 | Fragmentele muzicale: 3 fișiere MP3 (`public/assets/audio`) | Claude (asistent AI, Anthropic) | compuse notă cu notă și sintetizate de un program scris pentru acest proiect, în Python, cu NumPy; codate MP3 cu lameenc (codorul LAME) | fără eșantioane ori resurse terțe; licența LGPL a lameenc și a LAME privește codorul, nu sunetul produs |
 | Pictogramele și fonturile paginii | Claude (asistent AI, Anthropic), pentru markup și CSS; fonturile cu care se afișează textul și caracterele Unicode sunt cele instalate pe dispozitivul vizitatorului și aparțin deținătorilor lor | pictogramele sunt caractere Unicode (‹ › ▶ ❚❚) și forme desenate în CSS; textul folosește fonturile de sistem ale vizitatorului, din lista declarată în `public/assets/css/base.css` | depozitul nu conține fișiere de fonturi ori de pictograme |
