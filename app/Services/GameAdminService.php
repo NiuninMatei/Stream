@@ -22,6 +22,9 @@ use Throwable;
  */
 final class GameAdminService
 {
+    /** Mesajul pentru coperta lipsă, folosit și de controller la validarea formularului. */
+    public const MISSING_COVER_MESSAGE = 'Alege o imagine de copertă.';
+
     private const FALLBACK_SLUG = 'joc';
     private const FIRST_SLUG_SUFFIX = 2;
 
@@ -39,7 +42,7 @@ final class GameAdminService
     public function create(GameData $data, GameUploads $uploads): int
     {
         if ($uploads->cover === null) {
-            throw new InvalidUploadException('cover', 'Alege o imagine de copertă.');
+            throw new InvalidUploadException('cover', self::MISSING_COVER_MESSAGE);
         }
         $this->ensureScreenshotLimit($uploads);
 

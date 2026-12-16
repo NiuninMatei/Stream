@@ -74,10 +74,11 @@ final class GameAdminController extends AdminController
 
     public function store(): Response
     {
-        $data = $this->validatedGameData();
+        $uploads = $this->uploads();
+        $data = $this->validatedGameData($uploads->cover === null);
 
         try {
-            $id = $this->gameAdminService->create($data, $this->uploads());
+            $id = $this->gameAdminService->create($data, $uploads);
         } catch (InvalidUploadException $exception) {
             throw $this->uploadError($exception);
         }
@@ -107,7 +108,7 @@ final class GameAdminController extends AdminController
 
     public function update(int $id): Response
     {
-        $data = $this->validatedGameData();
+        $data = $this->validatedGameData(false);
 
         try {
             $this->gameAdminService->update($id, $data, $this->uploads());
@@ -170,12 +171,13 @@ final class GameAdminController extends AdminController
     }
 
     /**
-     * Câmpurile text și genurile se validează împreună, ca toate erorile lor să apară la prima trimitere.
-     * Fișierele le verifică serviciul, abia după ce restul formularului este corect.
+     * Câmpurile text, genurile și lipsa copertei (la adăugare) se validează împreună, ca toate erorile
+     * să apară la prima trimitere. Conținutul fișierelor (tip, mărime) îl verifică serviciul, abia după ce
+     * restul formularului este corect, ca să nu salvăm fișiere pentru un joc care nu se creează.
      *
      * @throws ValidationException
      */
-    private function validatedGameData(): GameData
+    private function validatedGameData(bool $isCoverMissing): GameData
     {
         $data = [];
         $errors = [];
@@ -188,6 +190,10 @@ final class GameAdminController extends AdminController
         $genreIds = $this->selectedGenreIds();
         if ($genreIds === []) {
             $errors['genre_ids'] = 'Alege cel puțin un gen.';
+        }
+
+        if ($isCoverMissing) {
+            $errors['cover'] = GameAdminService::MISSING_COVER_MESSAGE;
         }
 
         if ($errors !== []) {
