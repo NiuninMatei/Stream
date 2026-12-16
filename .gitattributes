@@ -1,0 +1,6 @@
+# Sfârșit de linie LF pentru toate fișierele text, indiferent de sistemul de operare.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.svg text eol=lf
