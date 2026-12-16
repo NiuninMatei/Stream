@@ -157,12 +157,50 @@ Conturi: `jucator@stream.test` / `parola1234` (utilizator), `admin@stream.test` 
 | 10 | Git | [istoricul de commit-uri](https://github.com/NiuninMatei/Stream/commits/main), [ramurile](https://github.com/NiuninMatei/Stream/branches) `catalog`, `cont`, `comert`, `administrare`, unite în `main` ([graficul](https://github.com/NiuninMatei/Stream/network)) | [.gitignore](.gitignore), [.env.example](.env.example), [.gitattributes](.gitattributes) |
 | 10 | Clean Code | — | `declare(strict_types=1)`, clase `final`, constante în locul numerelor, metode scurte cu nume clare: [CheckoutService](app/Services/CheckoutService.php), [AuthService](app/Services/AuthService.php), [RefundPolicy](app/Support/RefundPolicy.php); cod comun o singură dată: [Controller](app/Controllers/Controller.php) |
 
-## Regenerarea datelor demo (opțional, doar pentru autor)
+## Regenerarea datelor demo (opțional; cere catalogul, care nu e în depozit)
 
-Pasul acesta nu face parte din instalare: `database/seed.sql`, imaginile și sunetele sunt deja în depozit. Scriptul de mai jos le regenerează dintr-un catalog JSON propriu al autorului, care nu face parte din depozit, apoi copiază imaginile și sunetele în `public/assets`:
+Pasul acesta nu face parte din instalare: `database/seed.sql`, imaginile și sunetele sunt deja în depozit. Scriptul de mai jos le regenerează dintr-un catalog JSON folosit la realizarea proiectului, care nu face parte din depozit, apoi copiază imaginile și sunetele în `public/assets`:
 
 ```
 php bin/build-seed.php <cale/către/jocuri.json>
 ```
 
 Fără argument, scriptul afișează modul de folosire și se oprește.
+
+## Autori, resurse și licențe
+
+Autorul proiectului este Niunin Matei-Gabriel. Proiectul a fost scris cu asistentul AI Claude, dezvoltat de Anthropic, la cererea și sub îndrumarea autorului: autorul a ales tema și tehnologiile, a dat cerințele și a cerut corecturile, iar asistentul a proiectat aplicația și a scris codul, textele și resursele. Contribuția asistentului se vede în istoricul Git: commit-urile de cod au în mesaj rândul `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Rândul numește modelul care a condus lucrul; o mare parte din cod, din texte și din resurse a fost scrisă de Claude Opus 5.5, sub coordonarea lui. Cele două commit-uri cu imaginile și fragmentele muzicale ale jocurilor (`3f45664` și `b039d04`) nu au acest rând, deși și aceste resurse sunt făcute de asistent (vezi tabelul).
+
+### Ce conține depozitul
+
+| Resursa | Autorul | Cum a fost făcută | Licență ori termeni |
+|---|---|---|---|
+| Codul sursă (PHP, SQL, HTML, CSS, JavaScript, testele) | Claude (asistent AI, Anthropic), la cererea și sub îndrumarea autorului proiectului | scris direct | starea licenței e descrisă mai jos; nu conține cod preluat de la terți |
+| Textele: jocurile, studiourile și editorii fictivi, recenziile și conturile demo, textele interfeței | Claude (asistent AI, Anthropic) | scrise direct; `database/seed.sql` este generat din ele de `bin/build-seed.php` | text original; numele reale din cerințele de sistem (Windows, Intel Core, AMD Ryzen și Radeon, NVIDIA GeForce) sunt mărci ale deținătorilor lor, folosite doar ca să numească componentele |
+| Imaginile jocurilor: 18 coperți, 54 de capturi și 6 bannere (`public/assets/img/games`) | Claude (asistent AI, Anthropic) | desenate procedural de un program scris pentru acest proiect, în Python, cu NumPy și Pillow; titlurile de pe coperți sunt scrise cu fontul Bahnschrift (Microsoft Corporation), livrat cu Windows | fără imagini, texturi ori fotografii terțe; titlurile sunt randate ca pixeli cu fontul Bahnschrift, livrat cu Windows, iar fișierul fontului nu este în depozit. Pagina Microsoft „Font redistribution FAQ” tratează crearea de fișiere grafice ca pe tipărire și permite includerea în aplicații a imaginilor JPEG cu text făcute cu fonturile Windows, cu condiția ca produsul folosit să nu fie licențiat anume pentru uz casnic, de student ori necomercial (imaginile au fost făcute pe Windows 11 Pro) |
+| Sigla și faviconul (`public/assets/img/favicon.svg`, `app/Views/partials/logo.php`) | Claude (asistent AI, Anthropic) | SVG scris direct, ca text | fără resurse terțe |
+| Fragmentele muzicale: 3 fișiere MP3 (`public/assets/audio`) | Claude (asistent AI, Anthropic) | compuse notă cu notă și sintetizate de un program scris pentru acest proiect, în Python, cu NumPy; codate MP3 cu lameenc (codorul LAME) | fără eșantioane ori resurse terțe; licența LGPL a lameenc și a LAME privește codorul, nu sunetul produs |
+| Pictogramele și fonturile paginii | Claude (asistent AI, Anthropic), pentru markup și CSS; fonturile cu care se afișează textul și caracterele Unicode sunt cele instalate pe dispozitivul vizitatorului și aparțin deținătorilor lor | pictogramele sunt caractere Unicode (‹ › ▶ ❚❚) și forme desenate în CSS; textul folosește fonturile de sistem ale vizitatorului, din lista declarată în `public/assets/css/base.css` | depozitul nu conține fișiere de fonturi ori de pictograme |
+
+### Programe și biblioteci folosite
+
+| Programul ori biblioteca | La ce a folosit | Licența | Autorul ori deținătorul |
+|---|---|---|---|
+| PHP 8.2.12 | limbajul și interpretorul aplicației | The PHP License 3.01 | The PHP Group |
+| Apache HTTP Server 2.4.58 | serverul web | Apache License 2.0 | The Apache Software Foundation |
+| MariaDB 10.4.32 | baza de date | GNU GPL v2 | MariaDB Corporation, MariaDB Foundation și comunitatea de contribuitori (pe baza MySQL, al cărui deținător este Oracle Corporation) |
+| XAMPP 8.2.12 | pachetul care instalează PHP, Apache și MariaDB pe Windows | GNU GPL v2; componentele își păstrează licențele proprii | Apache Friends |
+| phpMyAdmin 5.2.1 | vizualizarea bazei de date (opțional; aplicația nu îl folosește) | GNU GPL v2 | proiectul phpMyAdmin |
+| Composer 2.11.4 | instalarea dependențelor și autoloader-ul PSR-4 generat în `vendor/` | MIT | Nils Adermann, Jordi Boggiano |
+| PHPUnit 11.5.58 | testele unitare (numai la dezvoltare) | BSD-3-Clause | Sebastian Bergmann |
+| 26 de dependențe ale PHPUnit (`sebastian/*`, `phpunit/php-*`, `phar-io/*`, `theseer/tokenizer`, `nikic/php-parser`, `myclabs/deep-copy`, `staabm/side-effects-detector`) | instalate automat odată cu PHPUnit (numai la dezvoltare) | 24 BSD-3-Clause; 2 MIT (`myclabs/deep-copy`, `staabm/side-effects-detector`) | Sebastian Bergmann și ceilalți autori trecuți în `composer.lock` și în fișierele lor de licență |
+| Git 2.56.1 (Git for Windows) | controlul versiunilor | GNU GPL v2 | proiectul Git și proiectul Git for Windows |
+| Python 3.12.10 | rularea programelor care au desenat imaginile și au sintetizat muzica | PSF License, versiunea 2 | Python Software Foundation |
+| NumPy 2.5.5 | calculul imaginilor și al sunetului | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | NumPy Developers |
+| Pillow 13.0.0, cu FreeType 2.14.3 și libjpeg-turbo 3.2.0 incluse în pachet | desenul, randarea titlurilor (FreeType) și codarea JPEG (libjpeg-turbo) | MIT-CMU (Pillow); FreeType License ori GNU GPL v2, la alegere (FreeType); licența IJG și BSD-3-Clause (libjpeg-turbo) | Jeffrey 'Alex' Clark și contribuitorii (Pillow, pe baza PIL: Secret Labs AB, Fredrik Lundh); The FreeType Project (David Turner, Robert Wilhelm, Werner Lemberg); D. R. Commander și contribuitorii (libjpeg-turbo), pe baza codului Independent JPEG Group |
+| lameenc 1.9.0, cu codorul LAME 4.0 inclus | codarea MP3 a fragmentelor muzicale | LGPL-3.0-or-later (lameenc); GNU Library General Public License, versiunea 2 (LAME, după fișierul COPYING din sursele LAME) | Chris Staite (lameenc); dezvoltatorii proiectului LAME |
+| fontul Bahnschrift 2.07 | titlurile de pe coperți | font Microsoft livrat cu Windows, folosit după termenii Microsoft | Microsoft Corporation (designer Aaron Bell) |
+
+Niciunul dintre aceste programe nu este inclus în depozit: mediul de rulare (XAMPP, cu PHP, Apache, MariaDB și phpMyAdmin) se instalează separat, dependențele Composer se instalează cu `composer install` în folderul `vendor/`, care nu este urmărit de Git, iar uneltele de generare (Python, bibliotecile lui, programele de desen și de sinteză și fontul) nu fac parte din depozit. Pentru verificări s-au mai folosit puppeteer-core 26.2.0 (Apache-2.0), rulat cu Node.js 26.13.0 (MIT), împreună cu Google Chrome, și miniaudio 1.73 (MIT), care a decodat MP3-urile la măsurarea nivelului sonor; ele nu au produs nimic din depozit.
+
+Depozitul nu conține cod, imagini, sunete ori fonturi preluate de la terți, iar aplicația nu încarcă nimic din afara ei (nici CDN, nici fonturi web). Nicio imagine și niciun sunet nu provine de la un generator AI de imagini ori de muzică. Despre licența proiectului însuși: depozitul nu conține un fișier de licență și nu acordă o licență de reutilizare, iar în `composer.json` câmpul `license` are valoarea `proprietary`.
