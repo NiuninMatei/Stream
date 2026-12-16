@@ -1,0 +1,209 @@
+/*
+ * admin.css: paginile de administrare: cifrele panoului, bara de unelte a listelor,
+ * formularul de joc (cu previzualizarea imaginilor), capturile existente și zona de ștergere.
+ * Mobile first: regulile de bază sunt pentru telefon, apoi 600 / 900 / 1200 px.
+ */
+
+/* Panoul: cifrele magazinului */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.stat-card {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent-start);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-card__label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stat-card__value {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Bara de deasupra listelor: căutarea sau adăugarea, plus butonul principal */
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.admin-toolbar > .form--inline {
+  flex: 1 1 18rem;
+}
+
+.admin-toolbar__field {
+  flex: 1 1 16rem;
+}
+
+/* Tabelele de administrare au multe coloane: text mai mic și celule mai strânse,
+   ca acțiunile să încapă lângă date pe un laptop, fără derulare. */
+.admin-layout__content .table {
+  font-size: var(--font-size-sm);
+}
+
+.admin-layout__content .table th,
+.admin-layout__content .table td {
+  padding: var(--space-2) var(--space-3);
+}
+
+/* Când spațiul nu ajunge, formularele de acțiune trec pe rândul următor, în loc să lărgească tabelul. */
+.admin-layout__content .table__actions {
+  white-space: normal;
+}
+
+.table__actions .btn {
+  white-space: nowrap;
+}
+
+.table__actions .form--inline .form__input {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding-block: var(--space-1);
+}
+
+/* Coperta din lista jocurilor */
+
+.admin-thumb {
+  display: block;
+  width: 48px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+/* Formularul de joc */
+
+.admin-form {
+  margin-bottom: var(--space-7);
+}
+
+/* O secțiune de sine stătătoare (capturile existente) are spațiu sub ea; în formular spațierea o dă grila. */
+.admin-form__section {
+  margin-bottom: var(--space-7);
+}
+
+.admin-form .admin-form__section {
+  margin-bottom: 0;
+}
+
+.admin-form__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Un câmp cu text de ajutor nu trebuie să lungească câmpul vecin de pe același rând. */
+.admin-form__grid > .form__group {
+  align-content: start;
+}
+
+.admin-form__audio {
+  width: 100%;
+}
+
+.media-preview__image {
+  width: 100%;
+  max-width: 12rem;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+.media-preview__image--wide {
+  max-width: 20rem;
+  aspect-ratio: 16 / 9;
+}
+
+/* Capturile existente ale unui joc */
+
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.screenshot-grid__item {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.screenshot-grid__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+/* Zona ștergerii definitive */
+
+.danger-zone {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.danger-zone h2,
+.danger-zone p {
+  margin: 0;
+}
+
+.danger-zone p {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 600px) {
+  .admin-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-form__wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .admin-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
