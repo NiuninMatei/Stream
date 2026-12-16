@@ -22,7 +22,7 @@ const GAMES_PER_BUYER = 3;
 const DEPOSIT_CENTS = 25000;                // fiecare depunere demo are 250 de lei
 const DEPOSIT_DESCRIPTION = 'Adăugare de fonduri (simulare)';
 const FIRST_DEPOSIT_DAYS_AGO = 45;          // a m-a depunere are loc acum 45 − m zile, înaintea oricărei comenzi
-const JUCATOR_MIN_BALANCE_CENTS = 20000;    // „jucator” trebuie să își permită coșul și o cumpărare la prezentare
+const JUCATOR_MIN_BALANCE_CENTS = 20000;    // „jucator” trebuie să își permită coșul și încă o cumpărare
 const JUCATOR_CART_MARGIN_CENTS = 5000;
 const USER_ID_JUCATOR = 2;
 const FIRST_BUYER_ID = 3;                   // andreea; apoi mihai, ioana, radu, elena
@@ -47,30 +47,44 @@ const DEMO_USERS = [
     [7, 'elena', 'elena@stream.test', 'parola1234', 'user', false],
 ];
 
-/** Textele recenziilor pozitive, folosite pe rând. */
+/**
+ * Textele recenziilor pozitive ale utilizatorilor 3–7, folosite pe rând, în ordinea recenziilor,
+ * fiecare o singură dată, ca să nu apară același text la jocuri diferite; ultimul este al lui „jucator”.
+ * Fiecare text se potrivește jocului la care ajunge (descrierea și cerințele lui de sistem).
+ */
 const POSITIVE_REVIEW_TEXTS = [
-    'Atmosfera m-a prins din primele minute, iar coloana sonoră se potrivește perfect cu ritmul jocului.',
+    'Sunetul face aproape toată tensiunea: am jucat cu căștile și nu am mai stins lumina până la final.',
     'Mecanicile sunt simple la început, dar devin surprinzător de profunde după câteva ore de joc.',
-    'Grafica arată foarte bine chiar și pe un laptop mai vechi. Merită încercat.',
+    'Ceața și asfaltul ud schimbă complet fiecare etapă, iar notele copilotului chiar ajută la viraje.',
     'Controalele răspund bine, iar meniurile sunt clare. Se vede atenția la detalii.',
     'Am revenit la el în fiecare seară din ultima săptămână: fiecare sesiune aduce ceva nou.',
+    'Enigmele încep ușor și devin tot mai ingenioase, iar editorul de niveluri îi dă jocului viață lungă.',
+    'Fiecare coborâre arată altfel, iar combinațiile de relicve te fac să mai încerci o dată.',
+    'Bătăliile tactice cer gândire, iar alegerile din dialoguri chiar schimbă povestea.',
+    'Liniștea și ecourile sonarului creează o tensiune rară; ultimele ore m-au ținut cu sufletul la gură.',
+    'Lumea deschisă e plină de legende românești, iar luptele cu parade și eschive sunt foarte bine făcute.',
+    'Atmosfera m-a prins din primele minute, iar coloana sonoră se potrivește perfect cu ritmul jocului.',
 ];
 
-/** Textele recenziilor negative, folosite pe rând. */
+/** Textele recenziilor negative, folosite pe rând, fiecare o singură dată; ultimul este al lui „jucator”. */
 const NEGATIVE_REVIEW_TEXTS = [
     'Nivelul de dificultate crește prea brusc în a doua jumătate, ceea ce m-a descurajat.',
-    'Ideea de la început e bună, dar după câteva ore totul devine repetitiv.',
+    'Primele ore sunt relaxante, dar după o vreme recoltele și drumurile la negustori se repetă prea des.',
     'Controalele sunt greoaie, iar tutorialul explică prea puțin. M-am plictisit repede.',
+    'Ideea de la început e bună, dar după câteva ore totul devine repetitiv.',
 ];
 
-/** Textul pozitiv pentru jocurile care se pot juca împreună cu alții. */
-const MULTIPLAYER_REVIEW_TEXT = 'Am jucat împreună cu prietenii și ne-am distrat de minune.';
+/** Textele pozitive pentru jocurile care se pot juca împreună cu alții, folosite pe rând. */
+const MULTIPLAYER_REVIEW_TEXTS = [
+    'Am jucat împreună cu prietenii și ne-am distrat de minune.',
+    'Navigarea cu busola prin dune e solicitantă, iar modul cu opt jucători e foarte distractiv.',
+];
 
 /** Indicii jocurilor cu mod cooperativ sau multiplayer (Grădina de pe Nor, Liga de Cartier, Raliul Dunelor). */
 const MULTIPLAYER_GAME_INDICES = [10, 11, 13];
 
 /** Recenziile lui „jucator” din scenariul demo: indicele jocului, i-a plăcut, indicele textului din lista potrivită. */
-const JUCATOR_REVIEWS = [[0, true, 0], [1, false, 1]];
+const JUCATOR_REVIEWS = [[0, true, 10], [1, false, 3]];
 
 /** Limitele coloanelor din schema.sql, verificate înainte de generare. */
 const GAME_TEXT_LIMITS = ['title' => 120, 'shortDescription' => 300, 'developer' => 100, 'publisher' => 100];
@@ -747,14 +761,16 @@ function reviewsSql(array $orders): array
 
     $positiveCount = 0;
     $negativeCount = 0;
+    $multiplayerCount = 0;
 
     $buyerOrders = array_values(array_filter($orders, fn (array $order): bool => $order['userId'] >= FIRST_BUYER_ID));
     foreach ($buyerOrders as $i => $order) {
         foreach ($order['items'] as $j => $item) {
             $isRecommended = ($i + $j) % 4 !== 3;
+            $isMultiplayer = in_array($item['gameIndex'], MULTIPLAYER_GAME_INDICES, true);
             $body = match (true) {
                 !$isRecommended => NEGATIVE_REVIEW_TEXTS[$negativeCount++ % count(NEGATIVE_REVIEW_TEXTS)],
-                in_array($item['gameIndex'], MULTIPLAYER_GAME_INDICES, true) => MULTIPLAYER_REVIEW_TEXT,
+                $isMultiplayer => MULTIPLAYER_REVIEW_TEXTS[$multiplayerCount++ % count(MULTIPLAYER_REVIEW_TEXTS)],
                 default => POSITIVE_REVIEW_TEXTS[$positiveCount++ % count(POSITIVE_REVIEW_TEXTS)],
             };
             $rows[] = reviewRow($order['userId'], $item['gameIndex'], $isRecommended, $body, daysAgo($order['daysAgo'], 2));
