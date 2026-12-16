@@ -2,7 +2,8 @@
  * app.js: comportamentele comune tuturor paginilor.
  * - meniul hamburger ([data-nav-toggle] → [data-nav]), închis și cu Escape;
  * - închiderea mesajelor flash ([data-dismiss="alert"]);
- * - confirmarea formularelor cu efecte importante ([data-confirm]).
+ * - confirmarea formularelor cu efecte importante ([data-confirm]);
+ * - reîncărcarea paginii readuse din memoria browserului cu butonul Înapoi.
  * Starea se exprimă prin clase și atribute, niciodată prin stiluri scrise din JavaScript (CSP).
  */
 (() => {
@@ -54,6 +55,14 @@
     }
     if (!window.confirm(form.dataset.confirm)) {
       event.preventDefault();
+    }
+  });
+
+  // Butonul Înapoi poate readuce pagina din memoria browserului (bfcache), cu date vechi, de exemplu
+  // coșul și soldul de dinainte de plată; o cerere nouă la server arată starea reală.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      window.location.reload();
     }
   });
 })();
