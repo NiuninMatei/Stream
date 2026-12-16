@@ -41,12 +41,17 @@ final class DownloadService
             throw new NotFoundException();
         }
 
+        // Marcarea vine înaintea arhivei: de acum rambursarea nu mai este posibilă. O rambursare trimisă
+        // în paralel fie găsește jocul marcat și este refuzată, fie l-a scos deja din bibliotecă,
+        // iar a doua verificare oprește pachetul.
+        $this->library->markDownloaded($user->id, $game->id);
+        if (!$this->library->owns($user->id, $game->id)) {
+            throw new NotFoundException();
+        }
+
         // Numele aleatoriu împiedică ghicirea fișierului și suprapunerea a două descărcări simultane.
         $path = sys_get_temp_dir() . '/stream_' . bin2hex(random_bytes(self::RANDOM_NAME_BYTES)) . '.zip';
         $this->writeArchive($path, $user, $game);
-
-        // De acum rambursarea nu mai este posibilă.
-        $this->library->markDownloaded($user->id, $game->id);
 
         return $path;
     }
