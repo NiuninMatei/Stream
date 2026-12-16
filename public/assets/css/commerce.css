@@ -1,0 +1,232 @@
+/*
+ * commerce.css: paginile de comerț: coșul, biblioteca, lista de dorințe și comenzile.
+ * Mobile first: regulile de bază sunt pentru telefon, apoi 600 / 900 px.
+ */
+
+/* Coș și listă de dorințe: rândurile au aceeași formă (copertă, titlu cu preț, acțiuni). */
+
+.cart-layout {
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.cart-list,
+.wishlist-list {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.cart-item,
+.wishlist-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.cart-item__image,
+.wishlist-item__image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.cart-item__info,
+.wishlist-item__info {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cart-item__title,
+.wishlist-item__title {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Pe telefon acțiunile stau sub titlu, aliniate cu el, nu sub copertă. */
+.cart-item__actions,
+.wishlist-item__actions {
+  grid-column: 2;
+}
+
+.wishlist-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cart-summary {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+/* Eticheta rămâne la stânga, iar valoarea (elementul strong) ajunge la dreapta. */
+.cart-summary__row,
+.cart-summary__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-summary__row {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.cart-summary__total {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Bibliotecă */
+
+.library-grid {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+/* Rândul de sus (copertă și detalii) se întinde, ca acțiunile să rămână la baza cardului. */
+.library-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.library-item__image {
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+/* Titlul și rândul de detalii ocupă câte un rând întreg; insignele se așază una lângă alta. */
+.library-item__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--space-2);
+}
+
+.library-item__title,
+.library-item__meta {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
+.library-item__title {
+  font-size: var(--font-size-lg);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.library-item__title a {
+  color: var(--color-text);
+}
+
+.library-item__meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Descărcarea rămâne la stânga, iar rambursarea la dreapta, ca să nu fie apăsată din greșeală. */
+.library-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.library-item__refund-note {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Comenzi */
+
+.order-summary {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.order-summary dt {
+  color: var(--color-text-muted);
+}
+
+.order-summary dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 600px) {
+  /* Loc pentru a treia coloană: acțiunile trec în dreapta titlului. */
+  .cart-item,
+  .wishlist-item {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    padding: var(--space-4);
+  }
+
+  .cart-item__actions,
+  .wishlist-item__actions {
+    grid-column: auto;
+  }
+
+  .library-item {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  /* Sumarul rămâne vizibil sub antetul lipicios cât timp lista de jocuri se derulează. */
+  .cart-summary {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+
+  .library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
