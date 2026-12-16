@@ -16,6 +16,11 @@
   max-width: 32rem;
 }
 
+/* Pe paginile înguste (autentificare, erori), mesajele flash au aceeași lățime ca formularul. */
+.site-main:has(.container--narrow) > .container:first-child {
+  max-width: 32rem;
+}
+
 /* Antet */
 
 .site-header {
@@ -272,8 +277,9 @@
   gap: var(--space-5);
 }
 
+/* Pe telefon două carduri pe rând (o singură coloană lungă ar cere ~13 ecrane de derulare). */
 .grid--games {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
 }
 
 /* Subsol */
@@ -449,6 +455,10 @@
     grid-column: 1 / -1;
   }
 
+  .grid--games {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  }
+
   .error-page__code {
     font-size: 6rem;
   }
@@ -470,21 +480,21 @@
     display: block;
     flex-basis: auto;
     flex-grow: 1;
-    /* Între 900 și ~1100 px, meniul unui utilizator autentificat trece pe al doilea rând. */
     padding-block: var(--space-2);
   }
 
+  /* Linkuri strânse până la 1200 px: meniul administratorului (9 linkuri și soldul) încape pe un rând de la 900 px. */
   .site-nav__list {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--space-1);
+    gap: 0;
   }
 
   .site-nav__link {
     min-height: 40px;
-    padding: var(--space-1) var(--space-2);
+    padding: var(--space-1);
     font-size: var(--font-size-sm);
   }
 
@@ -532,6 +542,15 @@
 /* Ecran lat */
 
 @media (min-width: 1200px) {
+  /* Patru coloane: secțiunile paginii principale (până la 8 jocuri) umplu rânduri întregi. */
+  .grid--games {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  }
+
+  .site-nav__list {
+    gap: var(--space-1);
+  }
+
   .site-nav__link {
     padding: var(--space-2) var(--space-3);
     font-size: var(--font-size-base);
