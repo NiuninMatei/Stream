@@ -25,10 +25,10 @@ final class ResponseTest extends TestCase
     public function testJsonKeepsDiacritics(): void
     {
         // Act
-        $response = Response::json(['status' => 'ok', 'mesaj' => 'Bună ziua, ștrumfi/țânțari']);
+        $response = Response::json(['status' => 'ok', 'mesaj' => 'Diacritice: ăâîșț ĂÂÎȘȚ; cale: a/b']);
 
         // Assert
         $this->assertSame('application/json; charset=UTF-8', $response->header('Content-Type'));
-        $this->assertSame('{"status":"ok","mesaj":"Bună ziua, ștrumfi/țânțari"}', $response->body());
+        $this->assertSame('{"status":"ok","mesaj":"Diacritice: ăâîșț ĂÂÎȘȚ; cale: a/b"}', $response->body());
     }
 }
