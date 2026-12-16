@@ -22,7 +22,7 @@ final class GenreAdminController extends AdminController
 
     public function __construct(
         HttpContext $http,
-        private readonly GenreAdminService $service,
+        private readonly GenreAdminService $genreAdminService,
         private readonly GenreRepositoryInterface $genres,
     ) {
         parent::__construct($http);
@@ -40,7 +40,7 @@ final class GenreAdminController extends AdminController
     {
         $data = $this->validate($this->nameRules(), ['name' => 'Numele genului']);
 
-        $this->service->create($data['name']);
+        $this->genreAdminService->create($data['name']);
         $this->flashSuccess(sprintf('Genul „%s” a fost adăugat.', $data['name']));
 
         return $this->redirect('/admin/genres');
@@ -50,7 +50,7 @@ final class GenreAdminController extends AdminController
     {
         $data = $this->validate($this->nameRules(), ['name' => 'Numele genului']);
 
-        $this->service->rename($id, $data['name']);
+        $this->genreAdminService->rename($id, $data['name']);
         $this->flashSuccess('Genul a fost redenumit.');
 
         return $this->redirect('/admin/genres');
@@ -59,7 +59,7 @@ final class GenreAdminController extends AdminController
     public function delete(int $id): Response
     {
         try {
-            $this->service->delete($id);
+            $this->genreAdminService->delete($id);
             $this->flashSuccess('Genul a fost șters.');
         } catch (DomainRuleException $exception) {
             $this->flashError($exception->getMessage());

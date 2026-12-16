@@ -9,11 +9,8 @@ use App\Core\Response;
 use App\Exceptions\EmptyCartException;
 use App\Exceptions\GameAlreadyOwnedException;
 use App\Exceptions\InsufficientFundsException;
-use App\Exceptions\ValidationException;
 use App\Services\CartService;
 use App\Services\CheckoutService;
-use App\Validation\Rules\IntegerRange;
-use App\Validation\Rules\Required;
 
 /**
  * Coșul utilizatorului: afișare, adăugare, eliminare și finalizarea comenzii.
@@ -79,20 +76,5 @@ final class CartController extends Controller
         $this->flashSuccess(sprintf('Comanda #%d a fost plasată. Jocurile te așteaptă în bibliotecă.', $orderId));
 
         return $this->redirect('/library');
-    }
-
-    /**
-     * Câmpul ascuns game_id al formularelor de adăugare și eliminare.
-     *
-     * @throws ValidationException
-     */
-    private function validatedGameId(): int
-    {
-        $data = $this->validate(
-            ['game_id' => [new Required(), new IntegerRange(1, PHP_INT_MAX)]],
-            ['game_id' => 'Jocul'],
-        );
-
-        return (int) $data['game_id'];
     }
 }

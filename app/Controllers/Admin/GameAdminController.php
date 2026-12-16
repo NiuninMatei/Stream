@@ -39,11 +39,10 @@ final class GameAdminController extends AdminController
     private const MAX_OS_LENGTH = 100;
     private const MAX_HARDWARE_LENGTH = 150;
     private const MAX_SIZE_LENGTH = 50;
-    private const BOOLEAN_VALUES = ['0', '1'];
 
     public function __construct(
         HttpContext $http,
-        private readonly GameAdminService $service,
+        private readonly GameAdminService $gameAdminService,
         private readonly GameRepositoryInterface $games,
         private readonly GenreRepositoryInterface $genres,
     ) {
@@ -75,17 +74,15 @@ final class GameAdminController extends AdminController
 
     public function store(): Response
     {
-        $data = $this->validate($this->gameRules(), $this->gameLabels());
-        $genreIds = $this->selectedGenreIds();
+        $data = $this->validatedGameData();
 
         try {
-            $id = $this->service->create(GameData::fromValidated($data, $genreIds), $this->uploads());
+            $id = $this->gameAdminService->create($data, $this->uploads());
         } catch (InvalidUploadException $exception) {
-            // Eroarea de fișier devine eroare de formular, ca valorile completate să nu se piardă.
-            throw new ValidationException([$exception->field() => $exception->getMessage()]);
+            throw $this->uploadError($exception);
         }
 
-        $this->flashSuccess(sprintf('Jocul „%s” a fost adăugat.', $data['title']));
+        $this->flashSuccess(sprintf('Jocul „%s” a fost adăugat.', $data->title));
 
         return $this->redirect('/admin/games/' . $id . '/edit');
     }
@@ -110,13 +107,12 @@ final class GameAdminController extends AdminController
 
     public function update(int $id): Response
     {
-        $data = $this->validate($this->gameRules(), $this->gameLabels());
-        $genreIds = $this->selectedGenreIds();
+        $data = $this->validatedGameData();
 
         try {
-            $this->service->update($id, GameData::fromValidated($data, $genreIds), $this->uploads());
+            $this->gameAdminService->update($id, $data, $this->uploads());
         } catch (InvalidUploadException $exception) {
-            throw new ValidationException([$exception->field() => $exception->getMessage()]);
+            throw $this->uploadError($exception);
         }
 
         $this->flashSuccess('Modificările au fost salvate.');
@@ -127,7 +123,7 @@ final class GameAdminController extends AdminController
     public function delete(int $id): Response
     {
         try {
-            $this->service->delete($id);
+            $this->gameAdminService->delete($id);
         } catch (GameHasPurchasesException $exception) {
             $this->flashError($exception->getMessage());
 
@@ -147,7 +143,7 @@ final class GameAdminController extends AdminController
         );
         $isPublished = $data['is_published'] === '1';
 
-        $game = $this->service->setPublished($id, $isPublished);
+        $game = $this->gameAdminService->setPublished($id, $isPublished);
 
         $message = $isPublished
             ? '„%s” este din nou în magazin.'
@@ -159,7 +155,7 @@ final class GameAdminController extends AdminController
 
     public function deleteScreenshot(int $id): Response
     {
-        $gameId = $this->service->deleteScreenshot($id);
+        $gameId = $this->gameAdminService->deleteScreenshot($id);
         $this->flashSuccess('Captura a fost ștearsă.');
 
         return $this->redirect('/admin/games/' . $gameId . '/edit');
@@ -171,6 +167,40 @@ final class GameAdminController extends AdminController
     private function findGame(int $id): Game
     {
         return $this->games->findById($id) ?? throw new NotFoundException();
+    }
+
+    /**
+     * Câmpurile text și genurile se validează împreună, ca toate erorile lor să apară la prima trimitere.
+     * Fișierele le verifică serviciul, abia după ce restul formularului este corect.
+     *
+     * @throws ValidationException
+     */
+    private function validatedGameData(): GameData
+    {
+        $data = [];
+        $errors = [];
+        try {
+            $data = $this->validate($this->gameRules(), $this->gameLabels());
+        } catch (ValidationException $exception) {
+            $errors = $exception->errors();
+        }
+
+        $genreIds = $this->selectedGenreIds();
+        if ($genreIds === []) {
+            $errors['genre_ids'] = 'Alege cel puțin un gen.';
+        }
+
+        if ($errors !== []) {
+            throw new ValidationException($errors);
+        }
+
+        return GameData::fromValidated($data, $genreIds);
+    }
+
+    /** Eroarea de fișier devine eroare de formular, ca valorile completate să nu se piardă. */
+    private function uploadError(InvalidUploadException $exception): ValidationException
+    {
+        return new ValidationException([$exception->field() => $exception->getMessage()]);
     }
 
     /**
@@ -224,20 +254,14 @@ final class GameAdminController extends AdminController
     /**
      * Genurile bifate, păstrate doar dacă există cu adevărat (un id inventat în formular se ignoră).
      *
-     * @return list<int>
-     * @throws ValidationException niciun gen valid nu a fost ales
+     * @return list<int> gol dacă niciun gen valid nu a fost ales
      */
     private function selectedGenreIds(): array
     {
         $submitted = array_map('intval', $this->request()->inputArray('genre_ids'));
         $existing = array_map(static fn (Genre $genre): int => $genre->id, $this->genres->findAll());
-        $genreIds = array_values(array_unique(array_intersect($submitted, $existing)));
 
-        if ($genreIds === []) {
-            throw new ValidationException(['genre_ids' => 'Alege cel puțin un gen.']);
-        }
-
-        return $genreIds;
+        return array_values(array_unique(array_intersect($submitted, $existing)));
     }
 
     private function uploads(): GameUploads

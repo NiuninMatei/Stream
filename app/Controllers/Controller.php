@@ -14,12 +14,17 @@ use App\Core\Session;
 use App\Exceptions\UnauthorizedException;
 use App\Exceptions\ValidationException;
 use App\Models\User;
+use App\Validation\Rules\IntegerRange;
+use App\Validation\Rules\Required;
 
 /**
  * Clasa de bază a controllerelor: codul comun pentru randare, redirect, mesaje flash și validare.
  */
 abstract class Controller
 {
+    /** Valorile unui câmp da/nu din formulare (bifă, buton radio, câmp ascuns). */
+    protected const BOOLEAN_VALUES = ['0', '1'];
+
     public function __construct(protected readonly HttpContext $http)
     {
     }
@@ -102,5 +107,20 @@ abstract class Controller
     protected function validate(array $rules, array $labels): array
     {
         return $this->http->validator->validate($this->request()->postAll(), $rules, $labels);
+    }
+
+    /**
+     * Câmpul ascuns game_id al formularelor de adăugare și eliminare (coș și listă de dorințe).
+     *
+     * @throws ValidationException
+     */
+    protected function validatedGameId(): int
+    {
+        $data = $this->validate(
+            ['game_id' => [new Required(), new IntegerRange(1, PHP_INT_MAX)]],
+            ['game_id' => 'Jocul'],
+        );
+
+        return (int) $data['game_id'];
     }
 }

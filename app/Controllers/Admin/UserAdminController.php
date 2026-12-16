@@ -20,7 +20,7 @@ final class UserAdminController extends AdminController
 {
     public function __construct(
         HttpContext $http,
-        private readonly UserAdminService $service,
+        private readonly UserAdminService $userAdminService,
         private readonly UserRepositoryInterface $users,
     ) {
         parent::__construct($http);
@@ -45,7 +45,7 @@ final class UserAdminController extends AdminController
         $role = UserRole::from($data['role']);
 
         try {
-            $target = $this->service->changeRole($this->admin(), $id, $role);
+            $target = $this->userAdminService->changeRole($this->admin(), $id, $role);
             // Rolul nou vine din $role: $target este starea de dinainte de modificare.
             $this->flashSuccess(sprintf('Rolul lui %s este acum „%s”.', $target->username, $role->label()));
         } catch (DomainRuleException $exception) {
@@ -58,13 +58,13 @@ final class UserAdminController extends AdminController
     public function changeStatus(int $id): Response
     {
         $data = $this->validate(
-            ['is_active' => [new Required(), new InList(['0', '1'])]],
+            ['is_active' => [new Required(), new InList(self::BOOLEAN_VALUES)]],
             ['is_active' => 'Starea'],
         );
         $isActive = $data['is_active'] === '1';
 
         try {
-            $target = $this->service->setActive($this->admin(), $id, $isActive);
+            $target = $this->userAdminService->setActive($this->admin(), $id, $isActive);
             $message = $isActive ? 'Contul lui %s a fost activat.' : 'Contul lui %s a fost dezactivat.';
             $this->flashSuccess(sprintf($message, $target->username));
         } catch (DomainRuleException $exception) {
