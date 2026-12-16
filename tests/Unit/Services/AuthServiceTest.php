@@ -33,11 +33,17 @@ final class AuthServiceTest extends TestCase
         $users->expects($this->never())->method('create');
         $service = new AuthService($users, $this->createStub(LoginAttemptRepositoryInterface::class), $this->hasher());
 
-        // Assert: excepția așteptată se declară înaintea acțiunii
-        $this->expectException(ValidationException::class);
-
-        // Act
-        $service->register('nou', self::EMAIL, self::PASSWORD);
+        try {
+            // Act
+            $service->register('nou', self::EMAIL, self::PASSWORD);
+            $this->fail('Era așteptată o ValidationException.');
+        } catch (ValidationException $exception) {
+            // Assert: eroarea este pe câmpul e-mail, cu textul din 9.2
+            $this->assertSame(
+                ['email' => 'Există deja un cont cu această adresă de e-mail.'],
+                $exception->errors(),
+            );
+        }
     }
 
     #[TestDox('Înregistrarea salvează doar hash-ul parolei')]
