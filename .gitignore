@@ -1,0 +1,11 @@
+/vendor/
+/.env
+/.phpunit.cache/
+/storage/logs/*.log
+/public/uploads/*
+!/public/uploads/.htaccess
+!/public/uploads/.gitkeep
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
