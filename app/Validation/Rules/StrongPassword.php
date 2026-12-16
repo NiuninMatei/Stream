@@ -27,7 +27,12 @@ final class StrongPassword implements RuleInterface
 
     public function message(string $label): string
     {
-        return "„{$label}” trebuie să aibă cel puțin 8 caractere (cel mult 72 de octeți), "
-            . 'dintre care cel puțin o literă și o cifră.';
+        // Limita reală este de MAX_BYTES octeți; utilizatorului îi spunem doar numărul, fără jargon.
+        return sprintf(
+            '„%s” trebuie să aibă cel puțin %d caractere (cel mult %d), dintre care cel puțin o literă și o cifră.',
+            $label,
+            self::MIN_LENGTH,
+            self::MAX_BYTES,
+        );
     }
 }

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Exceptions;
 
+use App\Support\Money;
+use App\Support\WalletPolicy;
+
 /**
  * Depunerea ar duce soldul portofelului peste plafonul permis.
  */
@@ -16,6 +19,6 @@ final class WalletLimitExceededException extends AppException
 
     protected function defaultMessage(): string
     {
-        return 'Soldul portofelului nu poate depăși 5.000,00 lei.';
+        return sprintf('Soldul portofelului nu poate depăși %s.', Money::format(WalletPolicy::MAX_BALANCE_CENTS));
     }
 }

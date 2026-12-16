@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Exceptions;
 
+use App\Support\RefundPolicy;
+
 /**
  * Rambursarea cerută nu respectă regulile: termenul a trecut sau jocul a fost descărcat.
  */
@@ -16,6 +18,9 @@ final class RefundNotAllowedException extends AppException
 
     protected function defaultMessage(): string
     {
-        return 'Rambursarea nu mai este posibilă: au trecut 14 zile de la cumpărare sau jocul a fost descărcat.';
+        return sprintf(
+            'Rambursarea nu mai este posibilă: au trecut %d zile de la cumpărare sau jocul a fost descărcat.',
+            RefundPolicy::REFUND_WINDOW_DAYS,
+        );
     }
 }

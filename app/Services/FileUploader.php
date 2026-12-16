@@ -18,6 +18,7 @@ final class FileUploader
     public const MAX_AUDIO_BYTES = 6 * 1024 * 1024;
     public const UPLOAD_DIRECTORY = 'uploads';
 
+    private const BYTES_PER_MB = 1024 * 1024;
     private const IMAGE_TYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
     private const AUDIO_TYPES = ['audio/mpeg' => 'mp3', 'audio/mp3' => 'mp3'];
     private const RANDOM_NAME_BYTES = 16;
@@ -37,7 +38,11 @@ final class FileUploader
         $this->ensureUploaded($file);
 
         if ($file->size > self::MAX_IMAGE_BYTES) {
-            throw new InvalidUploadException($file->field, sprintf('Imaginea „%s” depășește 4 MB.', $file->clientName));
+            throw new InvalidUploadException($file->field, sprintf(
+                'Imaginea „%s” depășește %d MB.',
+                $file->clientName,
+                intdiv(self::MAX_IMAGE_BYTES, self::BYTES_PER_MB),
+            ));
         }
 
         $notImage = sprintf('Fișierul „%s” nu este o imagine JPEG, PNG sau WebP.', $file->clientName);
@@ -60,7 +65,11 @@ final class FileUploader
         $this->ensureUploaded($file);
 
         if ($file->size > self::MAX_AUDIO_BYTES) {
-            throw new InvalidUploadException($file->field, sprintf('Fișierul audio „%s” depășește 6 MB.', $file->clientName));
+            throw new InvalidUploadException($file->field, sprintf(
+                'Fișierul audio „%s” depășește %d MB.',
+                $file->clientName,
+                intdiv(self::MAX_AUDIO_BYTES, self::BYTES_PER_MB),
+            ));
         }
 
         return self::AUDIO_TYPES[$this->mimeType($file)]
@@ -112,7 +121,7 @@ final class FileUploader
         throw new InvalidUploadException($file->field, sprintf($message, $file->clientName));
     }
 
-    // Tipul real se citește din conținut, nu din extensia sau din Content-Type trimise de browser.
+    /** Tipul real se citește din conținut, nu din extensia sau din Content-Type trimise de browser. */
     private function mimeType(UploadedFile $file): string
     {
         return (string) (new finfo(FILEINFO_MIME_TYPE))->file($file->tmpPath);
