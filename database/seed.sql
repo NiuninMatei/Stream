@@ -193,22 +193,22 @@ INSERT INTO library_items (user_id, game_id, order_item_id, acquired_at, first_d
 
 INSERT INTO reviews (id, user_id, game_id, is_recommended, body, created_at, updated_at) VALUES
 (1, 2, 1, 1, 'Atmosfera m-a prins din primele minute, iar coloana sonoră se potrivește perfect cu ritmul jocului.', NOW() - INTERVAL 18 DAY, NOW() - INTERVAL 18 DAY),
-(2, 2, 2, 0, 'Nivelul de dificultate crește prea brusc în a doua jumătate, ceea ce m-a descurajat.', NOW() - INTERVAL 18 DAY, NOW() - INTERVAL 18 DAY),
+(2, 2, 2, 0, 'Ideea de la început e bună, dar după câteva ore totul devine repetitiv.', NOW() - INTERVAL 18 DAY, NOW() - INTERVAL 18 DAY),
 (3, 3, 4, 1, 'Atmosfera m-a prins din primele minute, iar coloana sonoră se potrivește perfect cu ritmul jocului.', NOW() - INTERVAL 10 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 10 DAY + INTERVAL 2 HOUR),
 (4, 3, 5, 1, 'Mecanicile sunt simple la început, dar devin surprinzător de profunde după câteva ore de joc.', NOW() - INTERVAL 10 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 10 DAY + INTERVAL 2 HOUR),
-(5, 3, 6, 1, 'Grafica arată foarte bine chiar și pe un laptop mai vechi. Recomand cu încredere.', NOW() - INTERVAL 10 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 10 DAY + INTERVAL 2 HOUR),
-(6, 4, 7, 1, 'Povestea are câteva momente memorabile, dar finalul mi s-a părut grăbit.', NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR),
-(7, 4, 8, 1, 'Am jucat în cooperare cu prietenii și ne-am distrat de minune. Merită fiecare leu.', NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR),
+(5, 3, 6, 1, 'Grafica arată foarte bine chiar și pe un laptop mai vechi. Merită încercat.', NOW() - INTERVAL 10 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 10 DAY + INTERVAL 2 HOUR),
+(6, 4, 7, 1, 'Controalele răspund bine, iar meniurile sunt clare. Se vede atenția la detalii.', NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR),
+(7, 4, 8, 1, 'Am revenit la el în fiecare seară din ultima săptămână: fiecare sesiune aduce ceva nou.', NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR),
 (8, 4, 9, 0, 'Nivelul de dificultate crește prea brusc în a doua jumătate, ceea ce m-a descurajat.', NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 11 DAY + INTERVAL 2 HOUR),
-(9, 5, 10, 1, 'Controalele răspund bine, iar meniurile sunt clare. Se vede atenția la detalii.', NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR),
-(10, 5, 11, 0, 'Un joc relaxant, perfect pentru serile în care vrei doar să explorezi fără grabă.', NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR),
-(11, 5, 12, 1, 'Atmosfera m-a prins din primele minute, iar coloana sonoră se potrivește perfect cu ritmul jocului.', NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR),
-(12, 6, 13, 0, 'Mecanicile sunt simple la început, dar devin surprinzător de profunde după câteva ore de joc.', NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR),
-(13, 6, 14, 1, 'Grafica arată foarte bine chiar și pe un laptop mai vechi. Recomand cu încredere.', NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR),
-(14, 6, 15, 1, 'Povestea are câteva momente memorabile, dar finalul mi s-a părut grăbit.', NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR),
-(15, 7, 16, 1, 'Am jucat în cooperare cu prietenii și ne-am distrat de minune. Merită fiecare leu.', NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR),
-(16, 7, 17, 1, 'Nivelul de dificultate crește prea brusc în a doua jumătate, ceea ce m-a descurajat.', NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR),
-(17, 7, 1, 1, 'Controalele răspund bine, iar meniurile sunt clare. Se vede atenția la detalii.', NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR);
+(9, 5, 10, 1, 'Atmosfera m-a prins din primele minute, iar coloana sonoră se potrivește perfect cu ritmul jocului.', NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR),
+(10, 5, 11, 0, 'Ideea de la început e bună, dar după câteva ore totul devine repetitiv.', NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR),
+(11, 5, 12, 1, 'Am jucat împreună cu prietenii și ne-am distrat de minune.', NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 12 DAY + INTERVAL 2 HOUR),
+(12, 6, 13, 0, 'Controalele sunt greoaie, iar tutorialul explică prea puțin. M-am plictisit repede.', NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR),
+(13, 6, 14, 1, 'Am jucat împreună cu prietenii și ne-am distrat de minune.', NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR),
+(14, 6, 15, 1, 'Mecanicile sunt simple la început, dar devin surprinzător de profunde după câteva ore de joc.', NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 13 DAY + INTERVAL 2 HOUR),
+(15, 7, 16, 1, 'Grafica arată foarte bine chiar și pe un laptop mai vechi. Merită încercat.', NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR),
+(16, 7, 17, 1, 'Controalele răspund bine, iar meniurile sunt clare. Se vede atenția la detalii.', NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR),
+(17, 7, 1, 1, 'Am revenit la el în fiecare seară din ultima săptămână: fiecare sesiune aduce ceva nou.', NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR, NOW() - INTERVAL 14 DAY + INTERVAL 2 HOUR);
 
 INSERT INTO wallet_transactions (id, user_id, type, amount_cents, description, created_at) VALUES
 (1, 2, 'deposit', 25000, 'Adăugare de fonduri (simulare)', NOW() - INTERVAL 44 DAY),

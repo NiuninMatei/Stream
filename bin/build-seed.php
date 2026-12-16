@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 /*
  * Generează database/seed.sql din jocuri.json și copiază imaginile și sunetele în public/assets.
- * Rulare: php bin/build-seed.php [cale/către/jocuri.json]
+ * Rulare: php bin/build-seed.php <cale/către/jocuri.json>
+ * Pasul e opțional: seed.sql, imaginile și sunetele generate sunt deja în depozit.
  * Se poate rula oricând din nou: fișierele copiate se suprascriu, iar seed.sql se regenerează.
  */
 
@@ -35,7 +36,7 @@ const MEDIA_FILE_PATTERN = '/^[A-Za-z0-9_.-]+$/';
 const MAX_TEXT_BYTES = 65535;               // limita unei coloane TEXT
 const PASSWORD_COST = 12;                   // bcrypt, același cost ca PasswordHasher::DEFAULT_COST
 
-/** Conturile demo din secțiunea 13.1: id, username, e-mail, parolă, rol, activ. */
+/** Conturile demo (vezi README, „Conturi demo”): id, username, e-mail, parolă, rol, activ. */
 const DEMO_USERS = [
     [1, 'admin', 'admin@stream.test', 'admin1234', 'admin', true],
     [2, 'jucator', 'jucator@stream.test', 'parola1234', 'user', true],
@@ -46,19 +47,30 @@ const DEMO_USERS = [
     [7, 'elena', 'elena@stream.test', 'parola1234', 'user', false],
 ];
 
-const REVIEW_TEXTS = [
+/** Textele recenziilor pozitive, folosite pe rând. */
+const POSITIVE_REVIEW_TEXTS = [
     'Atmosfera m-a prins din primele minute, iar coloana sonoră se potrivește perfect cu ritmul jocului.',
     'Mecanicile sunt simple la început, dar devin surprinzător de profunde după câteva ore de joc.',
-    'Grafica arată foarte bine chiar și pe un laptop mai vechi. Recomand cu încredere.',
-    'Povestea are câteva momente memorabile, dar finalul mi s-a părut grăbit.',
-    'Am jucat în cooperare cu prietenii și ne-am distrat de minune. Merită fiecare leu.',
-    'Nivelul de dificultate crește prea brusc în a doua jumătate, ceea ce m-a descurajat.',
+    'Grafica arată foarte bine chiar și pe un laptop mai vechi. Merită încercat.',
     'Controalele răspund bine, iar meniurile sunt clare. Se vede atenția la detalii.',
-    'Un joc relaxant, perfect pentru serile în care vrei doar să explorezi fără grabă.',
+    'Am revenit la el în fiecare seară din ultima săptămână: fiecare sesiune aduce ceva nou.',
 ];
 
-/** Recenziile lui „jucator” (13.3): indicele jocului, recomandă, indicele textului din REVIEW_TEXTS. */
-const JUCATOR_REVIEWS = [[0, true, 0], [1, false, 5]];
+/** Textele recenziilor negative, folosite pe rând. */
+const NEGATIVE_REVIEW_TEXTS = [
+    'Nivelul de dificultate crește prea brusc în a doua jumătate, ceea ce m-a descurajat.',
+    'Ideea de la început e bună, dar după câteva ore totul devine repetitiv.',
+    'Controalele sunt greoaie, iar tutorialul explică prea puțin. M-am plictisit repede.',
+];
+
+/** Textul pozitiv pentru jocurile care se pot juca împreună cu alții. */
+const MULTIPLAYER_REVIEW_TEXT = 'Am jucat împreună cu prietenii și ne-am distrat de minune.';
+
+/** Indicii jocurilor cu mod cooperativ sau multiplayer (Grădina de pe Nor, Liga de Cartier, Raliul Dunelor). */
+const MULTIPLAYER_GAME_INDICES = [10, 11, 13];
+
+/** Recenziile lui „jucator” din scenariul demo: indicele jocului, i-a plăcut, indicele textului din lista potrivită. */
+const JUCATOR_REVIEWS = [[0, true, 0], [1, false, 1]];
 
 /** Limitele coloanelor din schema.sql, verificate înainte de generare. */
 const GAME_TEXT_LIMITS = ['title' => 120, 'shortDescription' => 300, 'developer' => 100, 'publisher' => 100];
@@ -68,7 +80,7 @@ const GENRE_SLUG_MAX = 60;
 const GAME_SLUG_MAX = 140;
 
 /**
- * Oprește scriptul cu mesajul cerut de specificație.
+ * Oprește scriptul cu un mesaj care spune ce e greșit în catalogul JSON.
  */
 function fail(string $subject, string $problem): never
 {
@@ -389,7 +401,7 @@ function copyMedia(array $games, string $contentDir, string $publicDir): int
 }
 
 /**
- * Comenzile scenariului demo (13.3), în ordinea id-urilor: 1–3 ale lui „jucator”, apoi 4–8.
+ * Comenzile scenariului demo, în ordinea id-urilor: 1–3 ale lui „jucator”, apoi 4–8.
  * Fiecare linie are indicele jocului și momentul primei descărcări (null = nedescărcat).
  *
  * @return list<array{userId: int, daysAgo: int, items: list<array{gameIndex: int, downloadedAt: ?string}>}>
@@ -719,7 +731,8 @@ function ordersSql(array $games, array $orders): string
 }
 
 /**
- * Recenziile lui „jucator”, apoi câte una pentru fiecare joc cumpărat de utilizatorii 3–7 (13.3).
+ * Recenziile lui „jucator”, apoi câte una pentru fiecare joc cumpărat de utilizatorii 3–7.
+ * Verdictul se alternează după o regulă fixă, iar textul se alege din lista care se potrivește verdictului.
  *
  * @param list<array{userId: int, daysAgo: int, items: list<array{gameIndex: int, downloadedAt: ?string}>}> $orders
  * @return array{sql: string, count: int}
@@ -728,19 +741,23 @@ function reviewsSql(array $orders): array
 {
     $rows = [];
     foreach (JUCATOR_REVIEWS as [$gameIndex, $isRecommended, $textIndex]) {
-        $rows[] = reviewRow(USER_ID_JUCATOR, $gameIndex, $isRecommended, REVIEW_TEXTS[$textIndex], daysAgo(18));
+        $texts = $isRecommended ? POSITIVE_REVIEW_TEXTS : NEGATIVE_REVIEW_TEXTS;
+        $rows[] = reviewRow(USER_ID_JUCATOR, $gameIndex, $isRecommended, $texts[$textIndex], daysAgo(18));
     }
+
+    $positiveCount = 0;
+    $negativeCount = 0;
 
     $buyerOrders = array_values(array_filter($orders, fn (array $order): bool => $order['userId'] >= FIRST_BUYER_ID));
     foreach ($buyerOrders as $i => $order) {
         foreach ($order['items'] as $j => $item) {
-            $rows[] = reviewRow(
-                $order['userId'],
-                $item['gameIndex'],
-                ($i + $j) % 4 !== 3,
-                REVIEW_TEXTS[(3 * $i + $j) % count(REVIEW_TEXTS)],
-                daysAgo($order['daysAgo'], 2),
-            );
+            $isRecommended = ($i + $j) % 4 !== 3;
+            $body = match (true) {
+                !$isRecommended => NEGATIVE_REVIEW_TEXTS[$negativeCount++ % count(NEGATIVE_REVIEW_TEXTS)],
+                in_array($item['gameIndex'], MULTIPLAYER_GAME_INDICES, true) => MULTIPLAYER_REVIEW_TEXT,
+                default => POSITIVE_REVIEW_TEXTS[$positiveCount++ % count(POSITIVE_REVIEW_TEXTS)],
+            };
+            $rows[] = reviewRow($order['userId'], $item['gameIndex'], $isRecommended, $body, daysAgo($order['daysAgo'], 2));
         }
     }
 
@@ -795,7 +812,12 @@ function wishlistAndCartSql(): string
 // Pașii scriptului
 // ---------------------------------------------------------------------------
 
-$jsonPath = $argv[1] ?? dirname($root) . '/_lucru/continut/jocuri.json';
+if (!isset($argv[1])) {
+    fwrite(STDERR, 'Utilizare: php bin/build-seed.php <cale/către/jocuri.json>' . PHP_EOL);
+    exit(1);
+}
+
+$jsonPath = $argv[1];
 $contentDir = dirname($jsonPath);
 
 $content = loadContent($jsonPath);
