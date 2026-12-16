@@ -13,7 +13,7 @@
 </header>
 
 <?php if (field_error('name') !== null): ?>
-  <p class="alert alert--error" role="alert"><?= e(field_error('name')) ?></p>
+  <p class="alert alert--error" id="genre-name-error" role="alert"><?= e(field_error('name')) ?></p>
 <?php endif; ?>
 
 <form class="admin-toolbar" method="post" action="<?= e(url('/admin/genres')) ?>">
@@ -21,7 +21,8 @@
   <div class="form__group admin-toolbar__field">
     <label class="form__label" for="genre-name-new">Gen nou</label>
     <input class="form__input" id="genre-name-new" name="name" type="text" required maxlength="50"
-           placeholder="De exemplu: Simulare" value="<?= e(old('name')) ?>">
+           placeholder="De exemplu: Simulare" value="<?= e(old('name')) ?>"
+           <?php if (field_error('name') !== null): ?>aria-invalid="true" aria-describedby="genre-name-error"<?php endif; ?>>
   </div>
   <button type="submit" class="btn btn--primary">Adaugă genul</button>
 </form>

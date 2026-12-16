@@ -63,7 +63,7 @@
               <?php endif; ?>
             </td>
             <td><?= e($game->isFeatured ? 'Da' : 'Nu') ?></td>
-            <td class="table__actions">
+            <td class="table__actions table__actions--row">
               <a class="btn btn--secondary btn--small" href="<?= e(url('/admin/games/' . $game->id . '/edit')) ?>">Editează</a>
               <a class="btn btn--ghost btn--small" href="<?= e(url('/games/' . $game->slug)) ?>">Vezi</a>
               <form method="post" action="<?= e(url('/admin/games/' . $game->id . '/publish')) ?>">

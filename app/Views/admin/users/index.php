@@ -14,6 +14,11 @@
   <p class="page-header__subtitle">Un cont dezactivat este deconectat la următoarea cerere și nu se mai poate autentifica.</p>
 </header>
 
+<?php $userError = field_error('role') ?? field_error('is_active'); ?>
+<?php if ($userError !== null): ?>
+  <p class="alert alert--error" role="alert"><?= e($userError) ?></p>
+<?php endif; ?>
+
 <div class="table-wrapper">
   <table class="table">
     <caption class="visually-hidden">Utilizatori</caption>

@@ -15,6 +15,7 @@
 
 .stat-card {
   display: grid;
+  align-content: space-between;
   gap: var(--space-1);
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-border);
@@ -33,13 +34,14 @@
   text-transform: uppercase;
 }
 
+/* Suma rămâne pe un singur rând („1.784,35 lei”), ca valorile cartelelor să stea la aceeași înălțime. */
 .stat-card__value {
   margin: 0;
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   font-weight: 700;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 /* Bara de deasupra listelor: căutarea sau adăugarea, plus butonul principal */
@@ -75,6 +77,15 @@
 /* Când spațiul nu ajunge, formularele de acțiune trec pe rândul următor, în loc să lărgească tabelul. */
 .admin-layout__content .table__actions {
   white-space: normal;
+}
+
+/* Lista jocurilor: cele trei butoane scurte încap pe un rând, deci rândurile tabelului rămân joase. */
+.admin-layout__content .table__actions--row {
+  white-space: nowrap;
+}
+
+.admin-layout__content .table thead th {
+  letter-spacing: 0;
 }
 
 .table__actions .btn {
