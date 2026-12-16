@@ -1,9 +1,10 @@
 <?php
 /**
- * Pagina „Despre Stream”: ce este aplicația, cum se cumpără și regulile de plată și de rambursare.
+ * Pagina „Despre Stream”: ce este aplicația, cum se cumpără, regulile de plată și de rambursare, autorii și resursele.
  * Sumele și termenele vin din constantele folosite de servicii (WalletPolicy, RefundPolicy).
  *
  * @var App\Core\View $this
+ * @var ?App\Models\User $currentUser
  * @var string $title
  * @var list<int> $allowedDepositsCents
  * @var int $maxBalanceCents
@@ -24,9 +25,9 @@ $depositsText = ($depositAmounts === [] ? '' : implode(', ', $depositAmounts) . 
     <section>
       <h2>Ce este Stream</h2>
       <p>
-        Stream este un proiect de facultate la disciplina „Dezvoltarea aplicațiilor WEB”: un magazin
-        de jocuri digitale în care poți răsfoi catalogul, cumpăra jocuri, le poți descărca din bibliotecă
-        și poți scrie recenzii. Toate jocurile sunt fictive, iar plățile sunt simulate.
+        Stream este un magazin de jocuri digitale în care poți răsfoi catalogul, poți cumpăra jocuri,
+        le poți descărca din bibliotecă și poți scrie recenzii. Toate jocurile sunt fictive, iar plățile
+        sunt simulate.
       </p>
     </section>
 
@@ -37,7 +38,9 @@ $depositsText = ($depositAmounts === [] ? '' : implode(', ', $depositAmounts) . 
         <li>Adaugi fonduri în portofel (simulare, fără card) și finalizezi comanda: prețul se plătește din portofel.</li>
         <li>Jocurile apar în <a href="<?= e(url('/library')) ?>">bibliotecă</a>, de unde le descarci.</li>
       </ol>
-      <p>Pentru coș, portofel și bibliotecă ai nevoie de un cont: <a href="<?= e(url('/register')) ?>">creează unul</a> în câteva secunde.</p>
+      <?php if ($currentUser === null): ?>
+        <p>Pentru coș, portofel și bibliotecă ai nevoie de un cont: <a href="<?= e(url('/register')) ?>">creează unul</a> în câteva secunde.</p>
+      <?php endif; ?>
     </section>
 
     <section>
@@ -79,6 +82,20 @@ $depositsText = ($depositAmounts === [] ? '' : implode(', ', $depositAmounts) . 
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section>
+      <h2>Autori și resurse</h2>
+      <p>
+        Autorul proiectului este Niunin Matei-Gabriel. Aplicația a fost realizată cu asistentul AI Claude
+        (Anthropic), care a proiectat-o și a scris codul, textele, imaginile și fragmentele muzicale, la cererea
+        și sub îndrumarea autorului.
+      </p>
+      <p>
+        Programele și bibliotecile folosite, cu licențele și deținătorii lor, sunt enumerate în fișierul README
+        al proiectului, la secțiunea
+        <a href="https://github.com/NiuninMatei/Stream#autori-resurse-%C8%99i-licen%C8%9Be" rel="noopener">„Autori, resurse și licențe”</a>.
+      </p>
     </section>
   </div>
 </div>
