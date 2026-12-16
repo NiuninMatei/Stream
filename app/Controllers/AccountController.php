@@ -62,7 +62,8 @@ final class AccountController extends Controller
         // Parola actuală greșită aruncă ValidationException, tratată central.
         $this->authService->changePassword($user, $data['current_password'], $data['new_password']);
 
-        // Identificator de sesiune și token CSRF noi: un cookie furat înainte nu mai este valabil.
+        // Identificator de sesiune și token CSRF noi pentru sesiunea curentă: vechiul ei cookie nu mai este valabil.
+        // Alte sesiuni deschise ale contului rămân active până la deconectare sau expirare.
         $this->auth()->login($user);
         $this->flashSuccess('Parola a fost schimbată.');
 

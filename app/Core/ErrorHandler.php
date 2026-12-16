@@ -19,9 +19,11 @@ use Throwable;
  */
 final class ErrorHandler
 {
+    /** Jurnalul aplicației, relativ la storage/; îl folosește și Application pentru avertismentele PHP. */
+    public const LOG_FILE = '/logs/app.log';
+
     private const GENERIC_MESSAGE = 'A apărut o eroare neprevăzută. Încearcă din nou.';
     private const VALIDATION_FLASH = 'Verifică datele marcate în formular.';
-    private const LOG_FILE = '/logs/app.log';
 
     public function __construct(
         private readonly Config $config,

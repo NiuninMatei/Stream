@@ -11,7 +11,7 @@ final class PasswordHasher
 {
     public const DEFAULT_COST = 12;
 
-    // Testele folosesc costul 4, minimul bcrypt, ca să ruleze repede.
+    /** Testele folosesc costul 4, minimul bcrypt, ca să ruleze repede. */
     public function __construct(private readonly int $cost = self::DEFAULT_COST)
     {
     }

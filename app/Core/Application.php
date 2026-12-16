@@ -97,7 +97,7 @@ final class Application
 
         // La prezentare avertismentul se scrie în jurnal, iar pagina continuă.
         ini_set('log_errors', '1');
-        ini_set('error_log', $config->storagePath() . '/logs/app.log');
+        ini_set('error_log', $config->storagePath() . ErrorHandler::LOG_FILE);
     }
 
     private function dispatch(Request $request, Session $session, Csrf $csrf): Response

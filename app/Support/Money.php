@@ -58,7 +58,7 @@ final class Money
         return (int) $parts[0] * self::CENTS_PER_UNIT + (int) $decimals;
     }
 
-    // Semnul se separă înainte de împărțire: intdiv(-10, 100) ar da 0 și minusul s-ar pierde.
+    /** Semnul se separă înainte de împărțire: intdiv(-10, 100) ar da 0 și minusul s-ar pierde. */
     private static function sign(int $cents): string
     {
         return $cents < 0 ? '-' : '';

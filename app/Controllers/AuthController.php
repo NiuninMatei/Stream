@@ -135,7 +135,7 @@ final class AuthController extends Controller
         return [new Required(), new Email(), new MaxLength(self::EMAIL_MAX_LENGTH)];
     }
 
-    // Pagina de autentificare păstrează adresa de întoarcere, dacă există una.
+    /** Pagina de autentificare păstrează adresa de întoarcere, dacă există una. */
     private function redirectToLogin(string $next): Response
     {
         return $next === '/' ? $this->redirect('/login') : $this->redirect('/login', ['next' => $next]);

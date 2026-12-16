@@ -11,7 +11,7 @@ use PDOStatement;
 
 /**
  * Baza tuturor depozitelor: pregătește interogările și leagă parametrii.
- * Este singurul loc care vorbește direct cu PDO.
+ * Este singurul loc care trimite interogări SQL prin PDO.
  */
 abstract class PdoRepository
 {
@@ -120,6 +120,8 @@ abstract class PdoRepository
      */
     private function bindingFor(mixed $value): array
     {
+        // Numerele se leagă ca INT: altfel LIMIT ? ar primi un șir și MySQL ar refuza interogarea;
+        // booleenii devin 0/1 pentru coloanele TINYINT.
         return match (true) {
             is_int($value) => [$value, PDO::PARAM_INT],
             is_bool($value) => [(int) $value, PDO::PARAM_INT],

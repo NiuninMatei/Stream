@@ -50,6 +50,7 @@ final class Container
         if ($concrete instanceof Closure) {
             $object = $concrete($this);
         } elseif ($concrete !== $id) {
+            // Legătură interfață → clasă: se cere clasa, care va fi construită (și ținută minte) la rândul ei.
             $object = $this->get($concrete);
         } else {
             $object = $this->build($id);
@@ -77,6 +78,7 @@ final class Container
             return new $class();
         }
 
+        // Fiecare parametru cu tip de clasă se cere containerului, care îl construiește la fel, recursiv (autowiring).
         $arguments = [];
         foreach ($constructor->getParameters() as $parameter) {
             $type = $parameter->getType();

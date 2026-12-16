@@ -95,6 +95,7 @@ final class PdoGenreRepository extends PdoRepository implements GenreRepositoryI
 
     public function hasGames(int $id): bool
     {
+        // EXISTS se oprește la primul rând: un gen poate avea multe jocuri (vezi și hasPurchases).
         return (int) $this->fetchValue(
             'SELECT EXISTS (SELECT 1 FROM game_genres WHERE genre_id = ?)',
             [$id],

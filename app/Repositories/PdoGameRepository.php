@@ -216,6 +216,8 @@ final class PdoGameRepository extends PdoRepository implements GameRepositoryInt
 
     public function hasPurchases(int $id): bool
     {
+        // EXISTS se oprește la primul rând: un joc poate avea multe vânzări. Celelalte verificări de
+        // existență caută după o cheie unică, deci COUNT(*) numără acolo cel mult un rând.
         return (int) $this->fetchValue(
             'SELECT EXISTS (SELECT 1 FROM order_items WHERE game_id = ?)',
             [$id],
