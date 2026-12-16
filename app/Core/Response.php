@@ -9,7 +9,9 @@ namespace App\Core;
  */
 final class Response
 {
+    public const OK = 200;
     public const SEE_OTHER = 303;
+    public const SERVICE_UNAVAILABLE = 503;
 
     private ?string $filePath = null;
     private bool $deleteAfterSend = false;
@@ -19,12 +21,12 @@ final class Response
      */
     public function __construct(
         private readonly string $body = '',
-        private readonly int $status = 200,
+        private readonly int $status = self::OK,
         private array $headers = [],
     ) {
     }
 
-    public static function html(string $body, int $status = 200): self
+    public static function html(string $body, int $status = self::OK): self
     {
         return new self($body, $status, ['Content-Type' => 'text/html; charset=UTF-8']);
     }
@@ -40,7 +42,7 @@ final class Response
     /**
      * @param array<string, mixed> $data
      */
-    public static function json(array $data, int $status = 200): self
+    public static function json(array $data, int $status = self::OK): self
     {
         $body = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
 
@@ -97,6 +99,8 @@ final class Response
 
     public function send(): void
     {
+        // Nu dezvăluim versiunea PHP (regula 39); antetul Server ține de configurarea Apache.
+        header_remove('X-Powered-By');
         http_response_code($this->status);
         foreach ($this->headers as $name => $value) {
             header($name . ': ' . $value);

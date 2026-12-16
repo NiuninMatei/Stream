@@ -16,9 +16,6 @@ use DateTimeImmutable;
  */
 final class PageController extends Controller
 {
-    private const HTTP_OK = 200;
-    private const HTTP_SERVICE_UNAVAILABLE = 503;
-
     public function __construct(
         HttpContext $http,
         private readonly Database $database,
@@ -48,7 +45,7 @@ final class PageController extends Controller
                 'database' => $isDatabaseAvailable ? 'ok' : 'unavailable',
                 'time' => (new DateTimeImmutable())->format(DATE_ATOM),
             ],
-            $isDatabaseAvailable ? self::HTTP_OK : self::HTTP_SERVICE_UNAVAILABLE,
+            $isDatabaseAvailable ? Response::OK : Response::SERVICE_UNAVAILABLE,
         );
     }
 }
