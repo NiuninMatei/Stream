@@ -236,7 +236,10 @@
 
 /* Tabele: stau într-un .table-wrapper care se derulează orizontal pe ecranele înguste. */
 
+/* position: relative face din .table-wrapper blocul de referință al etichetelor .visually-hidden
+   (poziționate absolut) din celule; altfel ele ies din zona derulată și lărgesc toată pagina. */
 .table-wrapper {
+  position: relative;
   margin-block: var(--space-5);
   overflow-x: auto;
   border: 1px solid var(--color-border);
