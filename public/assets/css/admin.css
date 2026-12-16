@@ -79,9 +79,14 @@
   white-space: normal;
 }
 
-/* Lista jocurilor: cele trei butoane scurte încap pe un rând, deci rândurile tabelului rămân joase. */
+/* Lista jocurilor și a utilizatorilor: butoanele scurte și selectul de rol stau pe un rând,
+   deci rândurile tabelului rămân joase; pe ecranele înguste tabelul se derulează în .table-wrapper. */
 .admin-layout__content .table__actions--row {
   white-space: nowrap;
+}
+
+.admin-layout__content .table__actions--row .form--inline {
+  flex-wrap: nowrap;
 }
 
 .admin-layout__content .table thead th {

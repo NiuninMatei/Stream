@@ -25,7 +25,6 @@
     <thead>
       <tr>
         <th scope="col">Utilizator</th>
-        <th scope="col">E-mail</th>
         <th scope="col">Rol</th>
         <th scope="col">Stare</th>
         <th scope="col" class="table__num">Sold</th>
@@ -36,9 +35,26 @@
     <tbody>
       <?php foreach ($users as $user): ?>
         <tr>
-          <td><?= e($user->username) ?></td>
-          <td><?= e($user->email) ?></td>
-          <td><?= e($user->role->label()) ?></td>
+          <td>
+            <?= e($user->username) ?><br>
+            <span class="text-muted text-small"><?= e($user->email) ?></span>
+          </td>
+          <?php if ($user->id === $currentAdminId): ?>
+            <td><?= e($user->role->label()) ?></td>
+          <?php else: ?>
+            <td class="table__actions table__actions--row">
+              <form class="form--inline" method="post" action="<?= e(url('/admin/users/' . $user->id . '/role')) ?>">
+                <?= csrf_field() ?>
+                <label class="visually-hidden" for="user-role-<?= e($user->id) ?>">Rolul lui <?= e($user->username) ?></label>
+                <select class="form__input form__select" id="user-role-<?= e($user->id) ?>" name="role">
+                  <?php foreach ($roles as $role): ?>
+                    <option value="<?= e($role->value) ?>"<?php if ($role === $user->role): ?> selected<?php endif; ?>><?= e($role->label()) ?></option>
+                  <?php endforeach; ?>
+                </select>
+                <button type="submit" class="btn btn--secondary btn--small">Salvează<span class="visually-hidden"> rolul lui <?= e($user->username) ?></span></button>
+              </form>
+            </td>
+          <?php endif; ?>
           <td>
             <?php if ($user->isActive): ?>
               <span class="badge badge--success">Activ</span>
@@ -48,34 +64,22 @@
           </td>
           <td class="table__num"><?= e(format_money($user->walletBalanceCents)) ?></td>
           <td><?= e(format_date($user->createdAt)) ?></td>
-          <td class="table__actions">
+          <td class="table__actions table__actions--row">
             <?php if ($user->id === $currentAdminId): ?>
               <span class="text-muted">Contul tău</span>
-            <?php else: ?>
-              <form class="form--inline" method="post" action="<?= e(url('/admin/users/' . $user->id . '/role')) ?>">
+            <?php elseif ($user->isActive): ?>
+              <form method="post" action="<?= e(url('/admin/users/' . $user->id . '/status')) ?>"
+                    data-confirm="Dezactivezi contul lui <?= e($user->username) ?>?">
                 <?= csrf_field() ?>
-                <label class="visually-hidden" for="user-role-<?= e($user->id) ?>">Rolul lui <?= e($user->username) ?></label>
-                <select class="form__input form__select" id="user-role-<?= e($user->id) ?>" name="role">
-                  <?php foreach ($roles as $role): ?>
-                    <option value="<?= e($role->value) ?>"<?php if ($role === $user->role): ?> selected<?php endif; ?>><?= e($role->label()) ?></option>
-                  <?php endforeach; ?>
-                </select>
-                <button type="submit" class="btn btn--secondary btn--small">Schimbă rolul</button>
+                <input type="hidden" name="is_active" value="0">
+                <button type="submit" class="btn btn--danger btn--small">Dezactivează</button>
               </form>
-              <?php if ($user->isActive): ?>
-                <form method="post" action="<?= e(url('/admin/users/' . $user->id . '/status')) ?>"
-                      data-confirm="Dezactivezi contul lui <?= e($user->username) ?>?">
-                  <?= csrf_field() ?>
-                  <input type="hidden" name="is_active" value="0">
-                  <button type="submit" class="btn btn--danger btn--small">Dezactivează</button>
-                </form>
-              <?php else: ?>
-                <form method="post" action="<?= e(url('/admin/users/' . $user->id . '/status')) ?>">
-                  <?= csrf_field() ?>
-                  <input type="hidden" name="is_active" value="1">
-                  <button type="submit" class="btn btn--secondary btn--small">Activează</button>
-                </form>
-              <?php endif; ?>
+            <?php else: ?>
+              <form method="post" action="<?= e(url('/admin/users/' . $user->id . '/status')) ?>">
+                <?= csrf_field() ?>
+                <input type="hidden" name="is_active" value="1">
+                <button type="submit" class="btn btn--secondary btn--small">Activează</button>
+              </form>
             <?php endif; ?>
           </td>
         </tr>
