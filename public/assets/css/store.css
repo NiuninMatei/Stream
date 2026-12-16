@@ -216,11 +216,12 @@
   margin-bottom: 0;
 }
 
+/* Insignă neutră: verdictul poate fi și negativ, iar menta înseamnă „pozitiv” în tot magazinul. */
 .review-summary__label {
   padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-mint);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  color: var(--color-mint);
+  color: var(--color-text);
   font-weight: 700;
 }
 

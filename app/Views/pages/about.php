@@ -47,7 +47,7 @@ $depositsText = ($depositAmounts === [] ? '' : implode(', ', $depositAmounts) . 
       <h2>Reguli de plată și de rambursare</h2>
       <div class="table-wrapper">
         <table class="table">
-          <caption>Reguli de plată și de rambursare</caption>
+          <caption class="visually-hidden">Reguli de plată și de rambursare</caption>
           <thead>
             <tr>
               <th scope="col">Regulă</th>
