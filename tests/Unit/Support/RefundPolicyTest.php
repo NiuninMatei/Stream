@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
 final class RefundPolicyTest extends TestCase
 {
     private const ACQUIRED_AT = '2026-12-01 10:00:00';
+    private const PAID_CENTS = 5999;
 
     #[TestDox('Permite rambursarea în a 13-a zi dacă jocul nu a fost descărcat')]
     public function testAllowsRefundOnDay13WhenNotDownloaded(): void
@@ -22,7 +23,7 @@ final class RefundPolicyTest extends TestCase
         $now = new DateTimeImmutable('2026-12-14 10:00:00');
 
         // Act
-        $isRefundable = $policy->isRefundable($acquiredAt, null, $now);
+        $isRefundable = $policy->isRefundable(self::PAID_CENTS, $acquiredAt, null, $now);
 
         // Assert
         $this->assertTrue($isRefundable);
@@ -37,7 +38,7 @@ final class RefundPolicyTest extends TestCase
         $now = new DateTimeImmutable('2026-12-15 10:00:00');
 
         // Act
-        $isRefundable = $policy->isRefundable($acquiredAt, null, $now);
+        $isRefundable = $policy->isRefundable(self::PAID_CENTS, $acquiredAt, null, $now);
 
         // Assert
         $this->assertFalse($isRefundable);
@@ -54,7 +55,22 @@ final class RefundPolicyTest extends TestCase
         $now = new DateTimeImmutable('2026-12-02 10:00:00');
 
         // Act
-        $isRefundable = $policy->isRefundable($acquiredAt, $downloadedAt, $now);
+        $isRefundable = $policy->isRefundable(self::PAID_CENTS, $acquiredAt, $downloadedAt, $now);
+
+        // Assert
+        $this->assertFalse($isRefundable);
+    }
+
+    #[TestDox('Refuză rambursarea unui joc primit gratuit')]
+    public function testRejectsRefundOfFreeGame(): void
+    {
+        // Arrange: jocul gratuit este nedescărcat și în termen, dar nu are nicio sumă de întors
+        $policy = new RefundPolicy();
+        $acquiredAt = new DateTimeImmutable(self::ACQUIRED_AT);
+        $now = new DateTimeImmutable('2026-12-02 10:00:00');
+
+        // Act
+        $isRefundable = $policy->isRefundable(0, $acquiredAt, null, $now);
 
         // Assert
         $this->assertFalse($isRefundable);

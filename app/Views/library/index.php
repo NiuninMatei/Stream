@@ -12,7 +12,7 @@
 <div class="container">
   <header class="page-header">
     <h1 class="page-header__title"><?= e($title) ?></h1>
-    <p class="page-header__subtitle">Poți cere rambursarea în <?= e($refundDays) ?> zile de la cumpărare, dacă nu ai descărcat jocul.</p>
+    <p class="page-header__subtitle">Poți cere rambursarea unui joc plătit în <?= e($refundDays) ?> zile de la cumpărare, dacă nu l-ai descărcat.</p>
   </header>
 
   <?php if ($items === []): ?>

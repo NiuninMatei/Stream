@@ -4,7 +4,7 @@ Stream este un magazin web de jocuri fictive, realizat ca proiect de facultate l
 
 Depozitul public: <https://github.com/NiuninMatei/Stream>
 
-Vizitatorul răsfoiește catalogul (căutare, filtre, sortare, paginare) și vede pagina fiecărui joc: galerie tip carusel, descriere, cerințe de sistem, fragment din coloana sonoră și recenzii. Utilizatorul autentificat are coș, portofel simulat, bibliotecă (descărcarea unui pachet ZIP și rambursare în 14 zile dacă jocul nu a fost descărcat), listă de dorințe, recenzii, istoricul comenzilor și pagina contului. Administratorul are un panou cu statistici și administrează jocurile (cu încărcare de imagini și audio), genurile și utilizatorii, vede toate comenzile și poate șterge orice recenzie.
+Vizitatorul răsfoiește catalogul (căutare, filtre, sortare, paginare) și vede pagina fiecărui joc: galerie tip carusel, descriere, cerințe de sistem, fragment din coloana sonoră și recenzii. Utilizatorul autentificat are coș, portofel simulat, bibliotecă (descărcarea unui pachet ZIP și rambursarea unui joc plătit în 14 zile, dacă nu a fost descărcat), listă de dorințe, recenzii, istoricul comenzilor și pagina contului. Administratorul are un panou cu statistici și administrează jocurile (cu încărcare de imagini și audio), genurile și utilizatorii, vede toate comenzile și poate șterge orice recenzie.
 
 Toate jocurile sunt fictive, iar plățile sunt simulate: nu se folosește niciun card și nu se transferă bani reali.
 
@@ -91,7 +91,7 @@ apoi <http://127.0.0.1:8000/>. Serverul încorporat ignoră fișierele `.htacces
 
 ## Teste
 
-Testele sunt unitare (115 cazuri, fără bază de date), în `tests/Unit`.
+Testele sunt unitare (116 cazuri, fără bază de date), în `tests/Unit`.
 
 - În **Git Bash** (afișează direct diacriticele din numele testelor):
 
@@ -156,7 +156,7 @@ Conturi: `jucator@stream.test` / `parola1234` (utilizator), `admin@stream.test` 
 | 9 | Cel puțin 2 fișiere CSS | orice pagină | 8 fișiere în [assets/css](public/assets/css), încărcate în [main.php](app/Views/layouts/main.php) și [admin.php](app/Views/layouts/admin.php) |
 | 9 | Cel puțin 10 proprietăți CSS | orice pagină | [base.css](public/assets/css/base.css) (variabilele), [layout.css](public/assets/css/layout.css), [components.css](public/assets/css/components.css), [carousel.css](public/assets/css/carousel.css), [store.css](public/assets/css/store.css) |
 | 9 | Design responsive | de la 375 px la ecran lat: meniul cu buton sub 900 px, grile de 2–4 coloane, tabele derulabile | [layout.css](public/assets/css/layout.css) (mobile first, 600 / 900 / 1200 px), [components.css](public/assets/css/components.css) (`.table-wrapper`), [app.js](public/assets/js/app.js) (meniul) |
-| 10 | Cel puțin 5 teste PHPUnit | `php vendor/bin/phpunit --testdox`: 115 teste | [tests/Unit](tests/Unit), de exemplu [CartServiceTest](tests/Unit/Services/CartServiceTest.php), [CheckoutServiceTest](tests/Unit/Services/CheckoutServiceTest.php); [phpunit.xml](phpunit.xml) |
+| 10 | Cel puțin 5 teste PHPUnit | `php vendor/bin/phpunit --testdox`: 116 teste | [tests/Unit](tests/Unit), de exemplu [CartServiceTest](tests/Unit/Services/CartServiceTest.php), [CheckoutServiceTest](tests/Unit/Services/CheckoutServiceTest.php); [phpunit.xml](phpunit.xml) |
 | 10 | Protecție CSRF | câmpul ascuns `_token` din fiecare formular POST; fără el, 403 „Formular expirat” | [Csrf](app/Core/Csrf.php), `csrf_field()` în [helpers.php](app/helpers.php#L38-L41), verificarea în [Application](app/Core/Application.php#L110-L113) |
 | 10 | Protecție XSS | `<script>alert(1)</script>` în căutare sau într-o recenzie apare ca text | `e()` în [helpers.php](app/helpers.php), antetul Content-Security-Policy în [Application](app/Core/Application.php) |
 | 10 | Protecție SQL Injection | căutarea `' OR 1=1 -- ` dă 0 rezultate; `?sort=` cu text străin revine la sortarea implicită | interogări pregătite în [PdoRepository](app/Repositories/PdoRepository.php); sortarea dintr-o listă fixă: [GameSort](app/Enums/GameSort.php), [PdoGameRepository](app/Repositories/PdoGameRepository.php) |

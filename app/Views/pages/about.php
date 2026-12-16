@@ -73,7 +73,7 @@ $depositsText = ($depositAmounts === [] ? '' : implode(', ', $depositAmounts) . 
             </tr>
             <tr>
               <th scope="row">Rambursare</th>
-              <td>în <?= e($refundDays) ?> zile de la cumpărare, numai dacă jocul nu a fost descărcat</td>
+              <td>în <?= e($refundDays) ?> zile de la cumpărare, numai dacă jocul nu a fost descărcat; jocurile gratuite nu se rambursează</td>
             </tr>
             <tr>
               <th scope="row">Recenzii</th>

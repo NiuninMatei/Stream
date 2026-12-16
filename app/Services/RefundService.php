@@ -35,7 +35,7 @@ final class RefundService
     /**
      * @return int suma rambursată, în bani
      * @throws NotFoundException jocul nu este în biblioteca utilizatorului
-     * @throws RefundNotAllowedException termenul a trecut, jocul a fost descărcat sau linia este deja rambursată
+     * @throws RefundNotAllowedException jocul a fost primit gratuit, termenul a trecut, jocul a fost descărcat sau linia este deja rambursată
      */
     public function refund(int $userId, int $gameId, ?DateTimeImmutable $now = null): int
     {
@@ -48,7 +48,7 @@ final class RefundService
 
             $item = $this->library->find($userId, $gameId) ?? throw new NotFoundException();
 
-            if (!$this->policy->isRefundable($item->acquiredAt, $item->firstDownloadedAt, $now)) {
+            if (!$this->policy->isRefundable($item->paidCents, $item->acquiredAt, $item->firstDownloadedAt, $now)) {
                 throw new RefundNotAllowedException();
             }
 
@@ -69,7 +69,7 @@ final class RefundService
         $gameIds = [];
 
         foreach ($items as $item) {
-            if ($this->policy->isRefundable($item->acquiredAt, $item->firstDownloadedAt, $now)) {
+            if ($this->policy->isRefundable($item->paidCents, $item->acquiredAt, $item->firstDownloadedAt, $now)) {
                 $gameIds[] = $item->game->id;
             }
         }
@@ -93,15 +93,12 @@ final class RefundService
 
     private function returnMoney(int $userId, LibraryItem $item): void
     {
-        // Un joc gratuit iese din bibliotecă fără nicio mișcare de bani.
-        if ($item->paidCents > 0) {
-            $this->users->addToBalance($userId, $item->paidCents);
-            $this->walletTransactions->record(
-                $userId,
-                TransactionType::Refund,
-                $item->paidCents,
-                sprintf('Rambursare: %s', $item->game->title),
-            );
-        }
+        $this->users->addToBalance($userId, $item->paidCents);
+        $this->walletTransactions->record(
+            $userId,
+            TransactionType::Refund,
+            $item->paidCents,
+            sprintf('Rambursare: %s', $item->game->title),
+        );
     }
 }

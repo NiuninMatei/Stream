@@ -67,11 +67,6 @@ final class LibraryController extends Controller
 
     private function refundMessage(string $title, int $cents): string
     {
-        // Un joc gratuit iese din bibliotecă fără nicio sumă de întors.
-        if ($cents === 0) {
-            return sprintf('„%s” a fost scos din bibliotecă.', $title);
-        }
-
         return sprintf(
             'Rambursarea pentru „%s” a fost efectuată: %s au revenit în portofel.',
             $title,
