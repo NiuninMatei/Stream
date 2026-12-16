@@ -1,8 +1,11 @@
 {
-    "name": "fmi-brasov/stream",
-    "description": "Stream – platformă de distribuție digitală de jocuri (proiect DAW)",
+    "name": "niuninmatei/stream",
+    "description": "Stream: magazin web de jocuri fictive, proiect de facultate la disciplina Dezvoltarea aplicațiilor WEB",
     "type": "project",
     "license": "proprietary",
+    "authors": [
+        { "name": "Niunin Matei-Gabriel" }
+    ],
     "require": {
         "php": "^8.2",
         "ext-fileinfo": "*",
