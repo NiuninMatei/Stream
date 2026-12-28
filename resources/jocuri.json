@@ -1,0 +1,520 @@
+{
+  "genres": [
+    { "name": "Acțiune", "slug": "actiune" },
+    { "name": "Aventură", "slug": "aventura" },
+    { "name": "RPG", "slug": "rpg" },
+    { "name": "Strategie", "slug": "strategie" },
+    { "name": "Simulare", "slug": "simulare" },
+    { "name": "Curse", "slug": "curse" },
+    { "name": "Puzzle", "slug": "puzzle" },
+    { "name": "Horror", "slug": "horror" },
+    { "name": "Sport", "slug": "sport" },
+    { "name": "Indie", "slug": "indie" }
+  ],
+  "games": [
+    {
+      "slug": "strajerii-bucegilor",
+      "title": "Străjerii Bucegilor",
+      "shortDescription": "Un RPG de acțiune în Carpați: apără satele de sub munte de creaturile din legende, cu sabie, toiag și descântece uitate.",
+      "description": "Când ceața de pe platou nu se mai ridică trei zile la rând, bătrânii din Satul de sub Colți știu că s-a rupt ceva în hotarul dintre lumi. Tu ești Ilinca, ultima ucenică a ordinului Străjerilor, păzitorii care veghează de secole trecătorile munților.\n\nExplorezi o lume deschisă cu creste, stâne, peșteri de gheață și păduri de molid, înfrunți zmei, iele rătăcite și umbre ale vântului și aduni ierburi pentru descântecele care îți întăresc arma. Luptele în timp real îmbină parade, eschive și atacuri încărcate.\n\nFiecare sat salvat îți aduce un aliat: ciobanul care cunoaște potecile, fierarul care îți reforjează sabia, vraciul care te învață descântece noi. Alegerile tale decid ce legende rămân vii în munți și cum se încheie povestea.\n\nCiclul zi-noapte și vremea schimbătoare contează: viscolul acoperă urmele, iar unele creaturi ies doar sub lună plină. Muzica, cu fluier, cobză și cor, se schimbă după locul în care te afli.",
+      "priceCents": 22999,
+      "discountPercent": 10,
+      "developer": "Atelierul Vâlcan",
+      "publisher": "Editura Hora Digitală",
+      "releaseDate": "2026-10-14",
+      "genres": ["rpg", "actiune", "aventura"],
+      "isFeatured": true,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i5-8400 / AMD Ryzen 5 2600", "memory": "16 GB RAM", "graphics": "NVIDIA GeForce GTX 1660 / AMD Radeon RX 5500 XT", "storage": "45 GB" },
+      "images": { "cover": "strajerii-bucegilor/cover.jpg", "banner": "strajerii-bucegilor/banner.jpg", "screenshots": ["strajerii-bucegilor/shot-1.jpg", "strajerii-bucegilor/shot-2.jpg", "strajerii-bucegilor/shot-3.jpg"] },
+      "soundtrack": "strajerii-bucegilor.mp3",
+      "soundtrackMood": "fluier și cobză peste coarde grave, cu un cor de munte în momentele de luptă",
+      "sceneStyle": "munti",
+      "palette": ["#1b2430", "#3f5b4a", "#c9d6df", "#f2b134"],
+      "artPrompts": {
+        "cover": "Vertical key art, hand-painted digital painting: a young female mountain guardian in a wool cloak with embroidered folk patterns, holding a short sword and a carved wooden staff, standing on a rocky ridge above a sea of fog, the silhouette of a winged serpent coiling through the clouds behind her, cold dawn light with a warm glow on the blade, palette of deep slate blue, pine green, misty pale grey and amber gold, visible painterly brushstrokes, no text, no letters, no logos, no watermark",
+        "banner": "Wide panoramic key art, hand-painted digital painting: a high mountain plateau with jagged limestone peaks and a lone shepherd's hut with rising smoke, the cloaked heroine walking with a lantern along a narrow path while huge shadowy creatures move inside the fog below, sunrise breaking through the clouds, palette of deep slate blue, pine green, misty pale grey and amber gold, visible painterly brushstrokes, cinematic composition, no text, no letters, no logos, no watermark",
+        "screenshots": [
+          "In-game third-person action scene, hand-painted 3D style: the cloaked heroine dodging the lunge of a winged fire serpent in a snowy spruce forest, embers and snowflakes swirling, dramatic overcast light, palette of deep slate blue, pine green, misty pale grey and amber gold, painterly textures, no text, no letters, no logos, no watermark",
+          "In-game exploration scene, hand-painted 3D style: the heroine kneeling beside a mountain spring at dusk, gathering glowing herbs next to a small wooden wayside shrine, distant peaks under a violet sky, palette of deep slate blue, pine green, misty pale grey and amber gold, painterly textures, no text, no letters, no logos, no watermark",
+          "In-game village scene, hand-painted 3D style: a small mountain village at night with wooden houses, a blacksmith forge glowing orange, villagers gathered around a bonfire while the heroine talks with the blacksmith, palette of deep slate blue, pine green, misty pale grey and amber gold, painterly textures, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "delta-de-argint",
+      "title": "Delta de Argint",
+      "shortDescription": "Vâslește prin canalele Deltei Dunării, fotografiază păsări rare și ajută un sat de pescari să prindă din nou viață, în ritmul tău.",
+      "description": "După moartea bunicului, Sorin moștenește o barcă de lemn, o casă cu acoperiș de stuf și un caiet plin de schițe cu păsări. Vara aceasta se întoarce în satul de pe malul brațului Sfântu Gheorghe, ca să afle ce încercase bunicul să termine.\n\nNavighezi printre canale, lacuri și grinduri, fotografiezi pelicani, egrete și cormorani, notezi obiceiurile fiecărei specii și completezi atlasul început de bunic. Vremea, nivelul apei și ora zilei decid ce întâlnești.\n\nÎn sat ajuți la repararea plaselor, duci provizii la gospodăriile izolate și iei parte la sărbătoarea pescarilor. Fiecare favoare deschide trasee noi și povești despre oamenii locului.\n\nNu există lupte și nici cronometre. Sunetul apei, al stufului și al păsărilor construiește o lume liniștită, pe care o explorezi la fel de bine cu tastatura sau cu un controler.",
+      "priceCents": 8999,
+      "discountPercent": 0,
+      "developer": "Studioul Ciocârlia",
+      "publisher": "Studioul Ciocârlia",
+      "releaseDate": "2025-05-22",
+      "genres": ["aventura", "simulare", "indie"],
+      "isFeatured": true,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i3-8100 / AMD Ryzen 3 2200G", "memory": "8 GB RAM", "graphics": "NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 570", "storage": "12 GB" },
+      "images": { "cover": "delta-de-argint/cover.jpg", "banner": "delta-de-argint/banner.jpg", "screenshots": ["delta-de-argint/shot-1.jpg", "delta-de-argint/shot-2.jpg", "delta-de-argint/shot-3.jpg"] },
+      "soundtrack": "delta-de-argint.mp3",
+      "soundtrackMood": "chitară acustică și nai, calme, peste sunete de apă și de păsări",
+      "sceneStyle": "delta",
+      "palette": ["#10303b", "#2f6f6a", "#a8b98a", "#f6d47a"],
+      "artPrompts": {
+        "cover": "Vertical key art, soft watercolor illustration: a young man in a small wooden rowing boat gliding through a narrow channel between tall golden reeds, a white pelican taking flight above him, a camera hanging from his neck, early morning mist and warm low sunlight reflecting on calm water, palette of deep teal, sea green, sage reed and pale sunlit gold, delicate wet-on-wet textures, no text, no letters, no logos, no watermark",
+        "banner": "Wide panoramic key art, soft watercolor illustration: a vast river delta at sunrise with winding channels, reed islands and a fishing village of thatched cottages on the shore, flocks of pelicans and egrets crossing the sky, a small wooden boat in the foreground, palette of deep teal, sea green, sage reed and pale sunlit gold, delicate wet-on-wet textures, no text, no letters, no logos, no watermark",
+        "screenshots": [
+          "In-game photography scene, soft watercolor 3D style: first-person view through a camera viewfinder framing a pair of egrets standing in shallow water among water lilies, gentle morning light, palette of deep teal, sea green, sage reed and pale sunlit gold, painterly textures, no text, no letters, no logos, no watermark",
+          "In-game rowing scene, soft watercolor 3D style: the rowing boat seen from behind crossing a wide calm lake at golden hour, reed islands and a distant wooden pier, ripples trailing behind, palette of deep teal, sea green, sage reed and pale sunlit gold, painterly textures, no text, no letters, no logos, no watermark",
+          "In-game village scene, soft watercolor 3D style: fishermen mending nets on a wooden dock beside thatched cottages, the young man handing over a basket of supplies, laundry lines and moored boats, late afternoon light, palette of deep teal, sea green, sage reed and pale sunlit gold, painterly textures, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "cetatea-de-lut",
+      "title": "Cetatea de Lut",
+      "shortDescription": "Ridică o cetate țărănească în Transilvania medievală, gestionează recoltele și apără zidurile când vin asediile.",
+      "description": "Locuitorii satului Valea Fagilor hotărăsc să ridice în jurul bisericii un zid care să-i apere de năvăliri. Tu conduci sfatul satului și decizi totul, de la prima piatră până la ultima cămară cu provizii.\n\nAșezi case, ateliere, fântâni și turnuri, împarți familiile pe meserii și pregătești rezervele pentru iarnă. Fiecare familie are propria cămară în interiorul zidurilor, iar ordinea în care le construiești contează la asediu.\n\nCând vin atacurile, jocul trece în modul de apărare: trimiți arcași pe metereze, închizi porțile, stingi incendiile și împarți hrana până sosesc ajutoarele. O cetate bine gândită rezistă și cu mai puțini oameni.\n\nCampania urmărește trei generații ale aceluiași sat, iar modul liber îți permite să alegi harta, anotimpul de început și dificultatea asediilor.",
+      "priceCents": 11999,
+      "discountPercent": 25,
+      "developer": "Dealul cu Mori Interactive",
+      "publisher": "Editura Hora Digitală",
+      "releaseDate": "2024-02-08",
+      "genres": ["strategie", "simulare"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i5-6500 / AMD Ryzen 3 1300X", "memory": "8 GB RAM", "graphics": "NVIDIA GeForce GTX 960 / AMD Radeon R9 380", "storage": "8 GB" },
+      "images": { "cover": "cetatea-de-lut/cover.jpg", "banner": null, "screenshots": ["cetatea-de-lut/shot-1.jpg", "cetatea-de-lut/shot-2.jpg", "cetatea-de-lut/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "castel",
+      "palette": ["#2a1f1a", "#7a5338", "#c9a66b", "#f2c94c"],
+      "artPrompts": {
+        "cover": "Vertical key art, isometric low-poly 3D: a fortified village church on a green hill surrounded by thick oval stone walls with wooden walkways and a tall gate tower, villagers carrying grain sacks inside, autumn hills and forests around, warm late afternoon light, palette of dark umber, clay brown, wheat beige and warm gold, clean faceted shapes, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game isometric city-building view, low-poly 3D: a medieval village under construction with timber scaffolding around a new stone wall, workers placing stones, small houses with red tiled roofs and vegetable gardens, palette of dark umber, clay brown, wheat beige and warm gold, clean faceted shapes, no text, no letters, no logos, no watermark",
+          "In-game siege defense view, low-poly 3D: archers on the battlements of the fortified church shooting at attackers approaching across a snowy field, smoke from a burning barn, torches on the walls at dusk, palette of dark umber, clay brown, wheat beige and warm gold, clean faceted shapes, no text, no letters, no logos, no watermark",
+          "In-game storage management view, low-poly 3D: rows of small storerooms built along the inner side of the walls, families stacking barrels, smoked meat and grain, a courtyard well in the center, soft morning light, palette of dark umber, clay brown, wheat beige and warm gold, clean faceted shapes, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "noaptea-strigoilor",
+      "title": "Noaptea Strigoilor",
+      "shortDescription": "Horror de atmosferă într-un sat de munte: ai o singură noapte, cea de Sfântul Andrei, ca să afli unde a dispărut fratele tău.",
+      "description": "În noaptea dinaintea Sfântului Andrei, bătrânele din sat ung ușile cu usturoi și nu mai ies din case. Mihai, fratele tău mai mic, a ieșit totuși, după o lumină văzută la marginea pădurii, și nu s-a mai întors.\n\nCu un felinar și câteva lucruri luate din casa bunicii, străbați ulițele pustii, cimitirul vechi și pădurea de fag. Nu ai arme: te ascunzi, asculți, citești semnele lăsate pe garduri și rezolvi enigmele care îți deschid drumul.\n\nTensiunea vine din ce auzi și din ce nu vezi limpede. Sunetul spațial îți spune când ceva se apropie, iar felinarul care pâlpâie te obligă să alegi între lumină și ascunziș.\n\nPovestea pornește de la credințele populare despre strigoi și le tratează cu respect. Jocul durează în jur de șase ore și are trei finaluri.",
+      "priceCents": 6999,
+      "discountPercent": 0,
+      "developer": "Cerneală și Cod",
+      "publisher": "Lumen Est Publishing",
+      "releaseDate": "2025-10-30",
+      "genres": ["horror", "aventura"],
+      "isFeatured": true,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i5-9400F / AMD Ryzen 5 3600", "memory": "16 GB RAM", "graphics": "NVIDIA GeForce RTX 2060 / AMD Radeon RX 5700", "storage": "30 GB" },
+      "images": { "cover": "noaptea-strigoilor/cover.jpg", "banner": "noaptea-strigoilor/banner.jpg", "screenshots": ["noaptea-strigoilor/shot-1.jpg", "noaptea-strigoilor/shot-2.jpg", "noaptea-strigoilor/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "padure",
+      "palette": ["#0d0f14", "#2c3a2f", "#6b5d4f", "#e3a548"],
+      "artPrompts": {
+        "cover": "Vertical key art, dark atmospheric painterly illustration: a teenage girl in a wool coat holding an old oil lantern at the edge of a misty beech forest at night, an old wooden village gate behind her with garlic braids hanging on it, faint pale shapes between the trees in the distance, a single warm pool of lantern light, palette of near-black blue, dark moss green, weathered brown and amber lantern glow, subtle and eerie, not gory, no text, no letters, no logos, no watermark",
+        "banner": "Wide panoramic key art, dark atmospheric painterly illustration: a sleeping mountain village under a full moon with wooden houses and closed shutters, a narrow road leading into a foggy beech forest, a small figure with a lantern walking toward the trees, thin wisps of mist shaped like silhouettes, palette of near-black blue, dark moss green, weathered brown and amber lantern glow, subtle and eerie, not gory, no text, no letters, no logos, no watermark",
+        "screenshots": [
+          "In-game first-person view, dark atmospheric painterly 3D: a hand holding an oil lantern in an empty village lane at night, wooden fences with chalk symbols, frost on the ground, fog at the end of the street, palette of near-black blue, dark moss green, weathered brown and amber lantern glow, subtle and eerie, not gory, no text, no letters, no logos, no watermark",
+          "In-game hiding scene, dark atmospheric painterly 3D: first-person view from inside a hay barn peeking through gaps between planks at a tall blurry shadow passing outside in the moonlight, palette of near-black blue, dark moss green, weathered brown and amber lantern glow, subtle and eerie, not gory, no text, no letters, no logos, no watermark",
+          "In-game puzzle scene, dark atmospheric painterly 3D: an old village cemetery with tilted wooden crosses and a small stone chapel, the lantern illuminating a carved wooden box with rotating symbol rings on a bench, mist on the ground, palette of near-black blue, dark moss green, weathered brown and amber lantern glow, subtle and eerie, not gory, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "dambovita-2089",
+      "title": "Dâmbovița 2089",
+      "shortDescription": "Detectiv privat într-un București al viitorului, plin de neon și ploaie: urmărește o rețea de hoți de amintiri prin cartierele orașului.",
+      "description": "În 2089, Bucureștiul a crescut pe verticală, iar pe Dâmbovița plutesc piețe de noapte luminate de neon. Ana Vlad, fostă polițistă devenită detectiv privat, primește un caz aparent simplu: o bătrână și-a pierdut amintirile din tinerețe.\n\nCercetezi locuri, interoghezi martori și legi indiciile pe un panou de deducții. Când discuțiile nu mai ajută, luptele corp la corp și urmăririle pe acoperișuri cer reflexe și folosirea inteligentă a decorului.\n\nOrașul este alcătuit din cartiere recognoscibile, reimaginate: piețe acoperite, blocuri transformate în grădini verticale, tramvaie suspendate. Fiecare cartier are facțiunile, muzica și argoul lui.\n\nDeciziile tale influențează cine te ajută și cine îți închide ușa, iar finalul depinde de ce alegi să faci cu amintirile recuperate.",
+      "priceCents": 18999,
+      "discountPercent": 0,
+      "developer": "Fulger Alb Studios",
+      "publisher": "Lumen Est Publishing",
+      "releaseDate": "2026-06-18",
+      "genres": ["actiune", "aventura"],
+      "isFeatured": true,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i7-8700 / AMD Ryzen 7 2700X", "memory": "16 GB RAM", "graphics": "NVIDIA GeForce RTX 3060 / AMD Radeon RX 6600 XT", "storage": "70 GB (SSD recomandat)" },
+      "images": { "cover": "dambovita-2089/cover.jpg", "banner": "dambovita-2089/banner.jpg", "screenshots": ["dambovita-2089/shot-1.jpg", "dambovita-2089/shot-2.jpg", "dambovita-2089/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "oras-neon",
+      "palette": ["#0b0a1f", "#3a1d5c", "#1fb5c9", "#ff4fa3"],
+      "artPrompts": {
+        "cover": "Vertical key art, cel-shaded illustration with bold outlines: a female private detective in a long rain-soaked coat standing on a footbridge over a canal in a futuristic city at night, tall apartment blocks covered with hanging gardens and glowing signs without readable characters, floating market boats below, heavy rain, palette of midnight navy, deep violet, electric cyan and hot pink, no text, no letters, no logos, no watermark",
+        "banner": "Wide panoramic key art, cel-shaded illustration with bold outlines: a vertical futuristic city skyline at night along a river canal, suspended tram lines between towers, neon reflections on wet streets, the detective silhouetted on a rooftop edge looking down, flying drones with light trails, palette of midnight navy, deep violet, electric cyan and hot pink, no text, no letters, no logos, no watermark",
+        "screenshots": [
+          "In-game investigation scene, cel-shaded 3D with bold outlines: the detective crouching in a cramped apartment examining glowing evidence markers, a holographic deduction board floating beside her connecting photos with light lines, rain on the window, palette of midnight navy, deep violet, electric cyan and hot pink, no text, no letters, no logos, no watermark",
+          "In-game rooftop chase, cel-shaded 3D with bold outlines: the detective leaping between rooftops after a hooded suspect, neon-lit air vents and antennas, the city glowing far below, motion lines and rain streaks, palette of midnight navy, deep violet, electric cyan and hot pink, no text, no letters, no logos, no watermark",
+          "In-game floating market scene, cel-shaded 3D with bold outlines: crowded boats tied together on the canal selling street food under lanterns, the detective talking with a vendor while a suspended tram passes overhead, palette of midnight navy, deep violet, electric cyan and hot pink, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "serpentine-carpatine",
+      "title": "Serpentine Carpatine",
+      "shortDescription": "Raliu pe drumuri de munte, cu viraje strânse, ceață și asfalt ud: urcă în clasament etapă cu etapă, de la mașini mici la prototipuri.",
+      "description": "Serpentine Carpatine te pune la volanul unor mașini de raliu imaginare, pe trasee inspirate de drumurile alpine din Carpați. Fiecare etapă are sute de viraje, poduri înguste și porțiuni pe pietriș.\n\nCopilotul îți citește notele de drum, iar tu decizi când riști și când cruți mașina. Avariile se adună de la o etapă la alta, așa că între curse alegi ce repari cu bugetul limitat al echipei.\n\nVremea și ora startului schimbă complet traseele: același drum arată altfel pe ceață, pe ploaie sau la apus. Modul carieră se întinde pe mai multe sezoane, iar provocările săptămânale îți compară timpii cu ai prietenilor.",
+      "priceCents": 9999,
+      "discountPercent": 20,
+      "developer": "Fulger Alb Studios",
+      "publisher": "Fulger Alb Studios",
+      "releaseDate": "2023-09-12",
+      "genres": ["curse", "sport"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i5-7600K / AMD Ryzen 5 1600", "memory": "8 GB RAM", "graphics": "NVIDIA GeForce GTX 1070 / AMD Radeon RX 580", "storage": "35 GB" },
+      "images": { "cover": "serpentine-carpatine/cover.jpg", "banner": null, "screenshots": ["serpentine-carpatine/shot-1.jpg", "serpentine-carpatine/shot-2.jpg", "serpentine-carpatine/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "serpentine",
+      "palette": ["#14181f", "#35424f", "#d9dde2", "#ff6a1a"],
+      "artPrompts": {
+        "cover": "Vertical key art, stylized 3D render with soft shading: a compact rally car of an original design with plain white and orange livery drifting through a hairpin bend on a wet mountain road, gravel spraying, steep forested slopes and a winding road of switchbacks climbing behind, low clouds and evening light, palette of charcoal, storm grey, silver mist and bright orange, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game chase camera view, stylized 3D render with soft shading: the rally car accelerating out of a tight switchback on a misty alpine road, guardrails and stone walls, headlights cutting through fog, palette of charcoal, storm grey, silver mist and bright orange, no text, no letters, no logos, no watermark",
+          "In-game cockpit view, stylized 3D render with soft shading: inside the rally car at sunset, gloved hands on the steering wheel, a co-driver holding a notebook, a narrow road bridge over a mountain gorge ahead, palette of charcoal, storm grey, silver mist and bright orange, no text, no letters, no logos, no watermark",
+          "In-game service area scene, stylized 3D render with soft shading: mechanics repairing the dented rally car under a tent at night, tools and tyres around, rain dripping from the canopy, a mountain road lit by lamps in the background, palette of charcoal, storm grey, silver mist and bright orange, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "ultima-orbita",
+      "title": "Ultima Orbită",
+      "shortDescription": "Administrează o stație orbitală la marginea Sistemului Solar: oxigen, energie, echipaj și decizii grele la fiecare mesaj de pe Pământ.",
+      "description": "Stația Albatros este ultimul avanpost omenesc de pe orbita lui Neptun. Când legătura cu Pământul devine tot mai rară, comandantul ei, adică tu, trebuie să țină în viață patruzeci de oameni cu ce se află la bord.\n\nConstruiești module, conectezi conducte de oxigen și cabluri de energie, programezi turele echipajului și trimiți drone după gheață și minereuri. Fiecare membru al echipajului are abilități, stări de spirit și relații cu ceilalți.\n\nCrizele apar pe neașteptate: o furtună solară, o defecțiune în sera hidroponică, o ceartă între ingineri. Rezolvarea lor cere atât planificare, cât și compromisuri morale.\n\nCampania are cinci capitole, iar modul creativ te lasă să proiectezi stația dorită fără presiunea resurselor.",
+      "priceCents": 14999,
+      "discountPercent": 0,
+      "developer": "Orbital Nouă Games",
+      "publisher": "Lumen Est Publishing",
+      "releaseDate": "2026-03-05",
+      "genres": ["simulare", "strategie"],
+      "isFeatured": true,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i5-10400 / AMD Ryzen 5 3600", "memory": "16 GB RAM", "graphics": "NVIDIA GeForce GTX 1660 Super / AMD Radeon RX 5600 XT", "storage": "20 GB" },
+      "images": { "cover": "ultima-orbita/cover.jpg", "banner": "ultima-orbita/banner.jpg", "screenshots": ["ultima-orbita/shot-1.jpg", "ultima-orbita/shot-2.jpg", "ultima-orbita/shot-3.jpg"] },
+      "soundtrack": "ultima-orbita.mp3",
+      "soundtrackMood": "sintetizatoare ambientale lente, cu pian discret și pulsuri electronice",
+      "sceneStyle": "spatiu",
+      "palette": ["#070b18", "#1d2f5a", "#7fa7d9", "#ffd166"],
+      "artPrompts": {
+        "cover": "Vertical key art, clean low-poly 3D render: a ring-shaped space station with solar panels and glowing greenhouse modules orbiting a deep blue ice giant planet, a small shuttle approaching the docking arm, distant sun as a bright star, palette of space black, deep navy, icy blue and warm yellow lights, soft rim lighting, no text, no letters, no logos, no watermark",
+        "banner": "Wide panoramic key art, clean low-poly 3D render: the space station silhouetted against the curve of a blue ice giant planet, maintenance drones flying between modules, a faint ring of ice particles catching sunlight, crew visible through a large observation window, palette of space black, deep navy, icy blue and warm yellow lights, soft rim lighting, no text, no letters, no logos, no watermark",
+        "screenshots": [
+          "In-game cutaway management view, clean low-poly 3D: a cross-section of station modules with tiny crew members working in a reactor room, a kitchen and sleeping quarters, colored pipes and cables connecting rooms, palette of space black, deep navy, icy blue and warm yellow lights, no text, no letters, no logos, no watermark",
+          "In-game greenhouse scene, clean low-poly 3D: a hydroponic garden module with rows of green plants under warm lamps, a technician repairing a leaking water pipe while red warning lights blink, palette of space black, deep navy, icy blue and warm yellow lights, no text, no letters, no logos, no watermark",
+          "In-game exterior view, clean low-poly 3D: mining drones towing chunks of ice toward the station while a solar storm glows on the horizon, the station shields lighting up, palette of space black, deep navy, icy blue and warm yellow lights, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "vanatorul-de-comete",
+      "title": "Vânătorul de Comete",
+      "shortDescription": "Shooter arcade spațial cu nave mici și reflexe mari: prinde fragmente de comete, evită roiurile de asteroizi și bate-ți recordul.",
+      "description": "Ești pilotul unei nave de marfă modeste care strânge gheață de pe comete pentru coloniile de la marginea galaxiei. Concurența e mare, iar spațiul dintre comete e plin de asteroizi, drone-pirat și furtuni ionice.\n\nFiecare misiune durează câteva minute: tragi, te ferești de proiectile, aduni fragmente și te întorci la bază înainte să rămâi fără combustibil. Cu banii câștigați îți modifici nava: tunuri noi, scuturi, magneți pentru fragmente.\n\nNivelurile sunt generate procedural, iar clasamentele zilnice îți arată cât de departe au ajuns ceilalți piloți. Muzica electronică urcă în intensitate odată cu numărul de inamici de pe ecran.",
+      "priceCents": 3999,
+      "discountPercent": 50,
+      "developer": "Pixel Fântână",
+      "publisher": "Pixel Fântână",
+      "releaseDate": "2023-04-20",
+      "genres": ["actiune", "indie"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i3-4160 / AMD FX-6300", "memory": "4 GB RAM", "graphics": "Placă video integrată compatibilă DirectX 11", "storage": "1 GB" },
+      "images": { "cover": "vanatorul-de-comete/cover.jpg", "banner": null, "screenshots": ["vanatorul-de-comete/shot-1.jpg", "vanatorul-de-comete/shot-2.jpg", "vanatorul-de-comete/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "spatiu",
+      "palette": ["#0a0820", "#2b1b5e", "#4ee6f0", "#ffe156"],
+      "artPrompts": {
+        "cover": "Vertical key art, crisp 16-bit pixel art: a small chunky cargo spaceship with a big magnet arm chasing a bright comet with a glowing tail, asteroids tumbling around, starfield and purple nebula in the background, palette of deep indigo, violet, bright cyan and lemon yellow, limited color pixel art with clean dithering, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game side-scrolling shooter screenshot, crisp 16-bit pixel art: the small cargo ship firing cyan laser bolts at a swarm of pirate drones while dodging asteroids, glowing comet fragments floating nearby, palette of deep indigo, violet, bright cyan and lemon yellow, no text, no letters, no logos, no watermark",
+          "In-game screenshot, crisp 16-bit pixel art: the ship flying through an ion storm with crackling electric arcs, collecting a trail of shining ice crystals with its magnet arm, palette of deep indigo, violet, bright cyan and lemon yellow, no text, no letters, no logos, no watermark",
+          "In-game hangar upgrade scene, crisp 16-bit pixel art: the cargo ship docked in a small space garage with robotic arms installing a new cannon and a shield generator, spare parts on shelves, palette of deep indigo, violet, bright cyan and lemon yellow, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "turnul-ceasornicarului",
+      "title": "Turnul Ceasornicarului",
+      "shortDescription": "Urcă printr-un turn cu ceasuri uriașe și rezolvă mecanisme cu roți dințate, pendule și contragreutăți ca să repornești timpul orașului.",
+      "description": "Într-un oraș în care timpul s-a oprit la miezul nopții, singura care se mai poate mișca este Mira, ucenica bătrânului ceasornicar. Ca să pornească din nou ceasul cel mare, trebuie să urce prin cele douăzeci de etaje ale turnului.\n\nFiecare etaj este un mecanism de rezolvat: rotești roți dințate, muți contragreutăți, sincronizezi pendule și redirecționezi curele de transmisie. Nu există limită de timp, iar indiciile apar doar dacă le ceri.\n\nPe măsură ce urci, găsești bilețelele ceasornicarului și afli de ce s-a oprit timpul. Ultimele etaje combină toate mecanismele învățate în enigme mari, cu mai multe soluții posibile.",
+      "priceCents": 4999,
+      "discountPercent": 0,
+      "developer": "Cerneală și Cod",
+      "publisher": "Editura Hora Digitală",
+      "releaseDate": "2024-07-11",
+      "genres": ["puzzle", "aventura"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i3-6100 / AMD Ryzen 3 1200", "memory": "4 GB RAM", "graphics": "NVIDIA GeForce GT 1030 / AMD Radeon RX 550", "storage": "3 GB" },
+      "images": { "cover": "turnul-ceasornicarului/cover.jpg", "banner": null, "screenshots": ["turnul-ceasornicarului/shot-1.jpg", "turnul-ceasornicarului/shot-2.jpg", "turnul-ceasornicarului/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "abstract-puzzle",
+      "palette": ["#1e1a2b", "#5b3f2e", "#b8864b", "#f5d27a"],
+      "artPrompts": {
+        "cover": "Vertical key art, hand-drawn ink and watercolor 2D illustration: a girl apprentice with goggles and a toolbelt climbing a spiral staircase inside a tall clock tower filled with giant interlocking brass gears, pendulums and counterweights, moonlight entering through a round clock face window without numbers, palette of dusky purple, dark walnut, brass bronze and warm candle gold, fine ink linework, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game puzzle screenshot, hand-drawn ink and watercolor 2D: side view of a tower floor with a chain of brass gears of different sizes, one gear missing, the apprentice holding a spare gear, a stopped pendulum above, palette of dusky purple, dark walnut, brass bronze and warm candle gold, no text, no letters, no logos, no watermark",
+          "In-game puzzle screenshot, hand-drawn ink and watercolor 2D: a room of three swinging pendulums and leather transmission belts connected to a large wheel, glowing outlines showing the synchronized motion, palette of dusky purple, dark walnut, brass bronze and warm candle gold, no text, no letters, no logos, no watermark",
+          "In-game screenshot, hand-drawn ink and watercolor 2D: the apprentice standing on a balcony at the top of the clock tower overlooking a frozen sleeping town at midnight, rooftops and chimneys, a huge mechanism behind her starting to turn, palette of dusky purple, dark walnut, brass bronze and warm candle gold, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "cartea-prismelor",
+      "title": "Cartea Prismelor",
+      "shortDescription": "Joc de logică gratuit: îndreaptă raze de lumină prin prisme și oglinzi ca să aprinzi fiecare pagină a unei cărți fermecate.",
+      "description": "Cartea Prismelor este o colecție de peste o sută de enigme cu lumină, așezate ca paginile unei cărți ilustrate. Pe fiecare pagină trebuie să aprinzi toate cristalele, folosind oglinzi, prisme și filtre de culoare.\n\nRegulile sunt puține și se învață în câteva minute, dar se combină în moduri tot mai ingenioase: razele se despart, se amestecă și își schimbă culoarea. Fiecare capitol introduce un singur element nou.\n\nJocul este complet gratuit, fără reclame, și include un editor de niveluri cu care îți poți crea propriile pagini și le poți împărtăși cu alți jucători.",
+      "priceCents": 0,
+      "discountPercent": 0,
+      "developer": "Pixel Fântână",
+      "publisher": "Pixel Fântână",
+      "releaseDate": "2023-11-02",
+      "genres": ["puzzle", "indie"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core 2 Duo E8400 / AMD Athlon II X2 250", "memory": "2 GB RAM", "graphics": "Placă video integrată compatibilă OpenGL 3.3", "storage": "500 MB" },
+      "images": { "cover": "cartea-prismelor/cover.jpg", "banner": null, "screenshots": ["cartea-prismelor/shot-1.jpg", "cartea-prismelor/shot-2.jpg", "cartea-prismelor/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "abstract-puzzle",
+      "palette": ["#141a33", "#3b4fa0", "#9ad1f5", "#fff3a3"],
+      "artPrompts": {
+        "cover": "Vertical key art, flat vector illustration: an open magical book floating in darkness, beams of light rising from its pages and splitting through floating triangular prisms into colored rays, small round crystals glowing where the rays land, palette of midnight blue, royal blue, sky blue and soft butter yellow, clean geometric shapes and smooth gradients, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game puzzle screenshot, flat vector style: top-down grid on a book page with a light emitter, two mirrors and a prism, a white beam bouncing and splitting into blue and yellow rays toward unlit crystals, palette of midnight blue, royal blue, sky blue and soft butter yellow, no text, no letters, no logos, no watermark",
+          "In-game puzzle screenshot, flat vector style: a complex page with color filters and several prisms, rays crossing and mixing into new colors, all crystals glowing in a solved state, palette of midnight blue, royal blue, sky blue and soft butter yellow, no text, no letters, no logos, no watermark",
+          "In-game level editor screenshot, flat vector style: an empty book page grid with a side panel of icons for mirrors, prisms, filters and crystals, a half-built puzzle in the center, palette of midnight blue, royal blue, sky blue and soft butter yellow, icons only, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "gradina-de-pe-nor",
+      "title": "Grădina de pe Nor",
+      "shortDescription": "Simulator relaxant de fermă pe o insulă plutitoare: cultivă plante neobișnuite, crește oi din nori și extinde-ți grădina printre stele.",
+      "description": "Un vânt puternic te aduce pe o insulă mică, plutind deasupra norilor, unde găsești o grădină părăsită și o casă cu ușa descuiată. Fostul grădinar a lăsat în urmă doar un jurnal și o pungă cu semințe pe care nu le recunoști.\n\nPlantezi, uzi și culegi culturi care cresc altfel decât pe pământ: dovleci care plutesc, flori care se deschid doar pe ploaie, viță care se cațără pe curcubeie. Crești oi pufoase din nori și vinzi recolta negustorilor care trec cu baloane.\n\nCu banii strânși legi alte insule de a ta prin poduri de frânghie și construiești sere, mori de vânt și ateliere. Anotimpurile schimbă ce poți cultiva, iar festivalurile lunare aduc provocări speciale.\n\nPoți juca singur sau în cooperare cu până la trei prieteni, pe aceeași fermă, fiecare cu propria casă și cu uneltele lui, dar cu recolta și insulele împărțite.",
+      "priceCents": 5999,
+      "discountPercent": 0,
+      "developer": "Studioul Ciocârlia",
+      "publisher": "Editura Hora Digitală",
+      "releaseDate": "2025-03-27",
+      "genres": ["simulare", "indie"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i3-7100 / AMD Ryzen 3 2200G", "memory": "6 GB RAM", "graphics": "NVIDIA GeForce GTX 750 Ti / AMD Radeon R7 260X", "storage": "5 GB" },
+      "images": { "cover": "gradina-de-pe-nor/cover.jpg", "banner": null, "screenshots": ["gradina-de-pe-nor/shot-1.jpg", "gradina-de-pe-nor/shot-2.jpg", "gradina-de-pe-nor/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "insule-plutitoare",
+      "palette": ["#22385e", "#4f9d69", "#f2c6de", "#ffe066"],
+      "artPrompts": {
+        "cover": "Vertical key art, cute voxel art 3D: a small floating island above fluffy clouds with a cozy wooden cottage, a colorful vegetable garden with floating pumpkins, fluffy cloud sheep grazing, a farmer with a watering can waving, a hot air balloon drifting nearby, palette of twilight blue, leaf green, cotton candy pink and sunny yellow, soft lighting, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game farming screenshot, cute voxel art 3D: isometric view of neat crop rows with glowing flowers and floating pumpkins, the farmer watering plants while a gentle rain cloud passes over, palette of twilight blue, leaf green, cotton candy pink and sunny yellow, no text, no letters, no logos, no watermark",
+          "In-game screenshot, cute voxel art 3D: three small floating islands connected by rope bridges, a windmill and a glass greenhouse, fluffy cloud sheep crossing a bridge at sunset, palette of twilight blue, leaf green, cotton candy pink and sunny yellow, no text, no letters, no logos, no watermark",
+          "In-game trading scene, cute voxel art 3D: a merchant in a hot air balloon basket docked at the island pier, crates of vegetables exchanged with the farmer, a starry evening sky, palette of twilight blue, leaf green, cotton candy pink and sunny yellow, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "liga-de-cartier",
+      "title": "Liga de Cartier",
+      "shortDescription": "Fotbal în cinci, gratuit, pe terenuri de cartier: formează-ți echipa, urcă în ligă și joacă meciuri rapide online cu prietenii.",
+      "description": "Liga de Cartier aduce fotbalul de pe terenurile dintre blocuri: echipe de câte cinci jucători, meciuri de câte șase minute și reguli simple, fără ofsaid.\n\nÎți alegi jucătorul, îi dezvolți driblingul, șutul și rezistența și intri într-o echipă de prieteni sau alături de coechipieri găsiți automat. Sezoanele durează patru săptămâni și au promovări și retrogradări între divizii.\n\nJocul este gratuit. Se pot cumpăra doar elemente cosmetice, precum echipamente și celebrări, care nu influențează rezultatul meciurilor.",
+      "priceCents": 0,
+      "discountPercent": 0,
+      "developer": "Dealul cu Mori Interactive",
+      "publisher": "Lumen Est Publishing",
+      "releaseDate": "2024-09-19",
+      "genres": ["sport"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i3-8100 / AMD Ryzen 3 1200", "memory": "8 GB RAM", "graphics": "NVIDIA GeForce GTX 1050 / AMD Radeon RX 560", "storage": "18 GB" },
+      "images": { "cover": "liga-de-cartier/cover.jpg", "banner": null, "screenshots": ["liga-de-cartier/shot-1.jpg", "liga-de-cartier/shot-2.jpg", "liga-de-cartier/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "teren-cartier",
+      "palette": ["#16222e", "#2e7d32", "#f4f4f4", "#ffb300"],
+      "artPrompts": {
+        "cover": "Vertical key art, cel-shaded 3D illustration: a young street footballer in plain jersey without numbers striking a ball in mid-air on a small fenced pitch between apartment blocks, teammates cheering, floodlights turning on at dusk, palette of dark slate, grass green, chalk white and bright amber, dynamic angle, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game match screenshot, cel-shaded 3D: elevated camera over a five-a-side artificial grass pitch surrounded by a wire fence and apartment blocks, two teams in plain green and white kits, a player dribbling past a defender, palette of dark slate, grass green, chalk white and bright amber, no text, no letters, no logos, no watermark",
+          "In-game goal moment, cel-shaded 3D: the ball hitting the net of a small goal under floodlights at night, the scorer sliding on his knees in celebration, neighbors watching from balconies, palette of dark slate, grass green, chalk white and bright amber, no text, no letters, no logos, no watermark",
+          "In-game locker room customization scene, cel-shaded 3D: a player character standing in a small changing room trying on different plain colored jerseys and sneakers displayed on a rack, palette of dark slate, grass green, chalk white and bright amber, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "coborarea-alba",
+      "title": "Coborârea Albă",
+      "shortDescription": "Schi și snowboard pe un munte deschis: alege-ți linia, execută trucuri și concurează în probe de coborâre, slalom și freestyle.",
+      "description": "Coborârea Albă îți oferă un munte întreg, de la pârtiile ușoare de lângă cabană până la culoarele abrupte de sub creastă. Urci cu telescaunul sau pe jos și cobori pe unde vrei.\n\nConcurezi în probe de coborâre, slalom uriaș și freestyle, cu un sistem de control care răsplătește echilibrul și alegerea liniei. Zăpada se comportă diferit dimineața, după o ninsoare proaspătă sau pe gheață.\n\nModul carieră te poartă prin trei sezoane de competiții, iar în modul liber poți explora muntele și descoperi zeci de puncte de belvedere ascunse.",
+      "priceCents": 7999,
+      "discountPercent": 40,
+      "developer": "Fulger Alb Studios",
+      "publisher": "Lumen Est Publishing",
+      "releaseDate": "2024-12-05",
+      "genres": ["sport", "curse"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i5-8400 / AMD Ryzen 5 2600", "memory": "8 GB RAM", "graphics": "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580", "storage": "22 GB" },
+      "images": { "cover": "coborarea-alba/cover.jpg", "banner": null, "screenshots": ["coborarea-alba/shot-1.jpg", "coborarea-alba/shot-2.jpg", "coborarea-alba/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "munti",
+      "palette": ["#1a2a40", "#4a6fa5", "#e8f1fa", "#ff5c4d"],
+      "artPrompts": {
+        "cover": "Vertical key art, clean low-poly 3D render: a skier in a bright red jacket carving a sharp turn on a steep powder slope, snow spray arcing behind, jagged snowy peaks and a clear blue sky, a chairlift line in the distance, palette of deep navy, cold steel blue, snow white and vivid red, crisp faceted shapes, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game racing screenshot, clean low-poly 3D: chase camera behind the skier passing between slalom gates on a groomed slope, spectators behind fences at the bottom, morning sunlight, palette of deep navy, cold steel blue, snow white and vivid red, no text, no letters, no logos, no watermark",
+          "In-game freestyle screenshot, clean low-poly 3D: a snowboarder spinning in the air above a large snow kicker in a terrain park, shadows on fresh powder, palette of deep navy, cold steel blue, snow white and vivid red, no text, no letters, no logos, no watermark",
+          "In-game exploration screenshot, clean low-poly 3D: the skier standing on a quiet ridge at sunset looking over a valley with a wooden mountain lodge and pine forests, long blue shadows on the snow, palette of deep navy, cold steel blue, snow white and vivid red, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "raliul-dunelor",
+      "title": "Raliul Dunelor",
+      "shortDescription": "Curse prin deșert pe zeci de kilometri de dune, canioane și oaze: navighează cu busola, îngrijește-ți vehiculul și ajungi primul la bivuac.",
+      "description": "Raliul Dunelor este o cursă de maraton în zece etape prin deșerturi imaginare, unde traseul nu este marcat, iar orientarea contează la fel de mult ca viteza.\n\nConduci camioane, buggy-uri și motociclete, urmărești busola și caietul de navigație, ocolești nisipurile mișcătoare și alegi între drumul scurt peste dune și ocolul sigur prin canion. Fiecare greșeală de orientare costă minute prețioase.\n\nSeara, la bivuac, îți repari vehiculul cu piesele pe care le ai și îți pregătești strategia pentru ziua următoare. Furtunile de nisip și căldura amiezii schimbă condițiile de la o oră la alta.\n\nPe lângă campanie, jocul are un mod multiplayer pentru opt jucători și un mod de explorare liberă, fără cronometru.",
+      "priceCents": 16999,
+      "discountPercent": 0,
+      "developer": "Fulger Alb Studios",
+      "publisher": "Editura Hora Digitală",
+      "releaseDate": "2026-08-27",
+      "genres": ["curse", "actiune"],
+      "isFeatured": true,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i7-9700 / AMD Ryzen 7 3700X", "memory": "16 GB RAM", "graphics": "NVIDIA GeForce RTX 2070 / AMD Radeon RX 6700 XT", "storage": "60 GB (SSD recomandat)" },
+      "images": { "cover": "raliul-dunelor/cover.jpg", "banner": "raliul-dunelor/banner.jpg", "screenshots": ["raliul-dunelor/shot-1.jpg", "raliul-dunelor/shot-2.jpg", "raliul-dunelor/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "raliu-desert",
+      "palette": ["#2b1a12", "#a0522d", "#e8b77a", "#ffd23f"],
+      "artPrompts": {
+        "cover": "Vertical key art, semi-realistic painterly 3D render: an off-road rally buggy of original design launching over the crest of a huge sand dune, sand cascading from its wheels, a convoy of trucks and motorcycles far behind, blazing afternoon sun and heat haze, palette of dark espresso, burnt sienna, warm sand and bright sun yellow, no text, no letters, no logos, no watermark",
+        "banner": "Wide panoramic key art, semi-realistic painterly 3D render: an endless sea of golden dunes at sunset with a red rock canyon on one side and a small palm oasis on the other, rally vehicles racing in a line and leaving long dust trails, palette of dark espresso, burnt sienna, warm sand and bright sun yellow, epic cinematic scale, no text, no letters, no logos, no watermark",
+        "screenshots": [
+          "In-game cockpit view, semi-realistic painterly 3D: inside a rally truck cabin, a compass and a paper navigation roll on the dashboard, dunes stretching ahead through a dusty windshield, palette of dark espresso, burnt sienna, warm sand and bright sun yellow, no text, no letters, no logos, no watermark",
+          "In-game chase camera view, semi-realistic painterly 3D: a motorcycle racer riding through a narrow red rock canyon while a sandstorm wall approaches from behind, palette of dark espresso, burnt sienna, warm sand and bright sun yellow, no text, no letters, no logos, no watermark",
+          "In-game bivouac scene, semi-realistic painterly 3D: a desert camp at night with tents, floodlights and a mechanic repairing a buggy suspension, a starry sky above the dunes, palette of dark espresso, burnt sienna, warm sand and bright sun yellow, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "sub-cetatea-uitata",
+      "title": "Sub Cetatea Uitată",
+      "shortDescription": "Roguelike în stil pixel art: coboară prin temnițele de sub o cetate în ruine, adună relicve și învață din fiecare încercare eșuată.",
+      "description": "Sub ruinele unei cetăți părăsite se întind zeci de niveluri de temnițe care își schimbă forma la fiecare coborâre. Un cavaler fără nume, un alchimist și o arcașă încearcă, pe rând, să ajungă la inima lor.\n\nLupți în timp real, în săli compacte, cu sabia, arcul sau poțiunile explozive, și combini relicvele găsite în construcții tot mai neobișnuite. Când eroul cade, păstrezi o parte din aur pentru îmbunătățiri permanente în tabăra de la suprafață.\n\nO încercare durează între cincisprezece și patruzeci de minute, iar provocările zilnice folosesc aceeași hartă pentru toți jucătorii.",
+      "priceCents": 2999,
+      "discountPercent": 75,
+      "developer": "Pixel Fântână",
+      "publisher": "Editura Hora Digitală",
+      "releaseDate": "2023-06-29",
+      "genres": ["rpg", "actiune", "indie"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i3-3220 / AMD A8-6600K", "memory": "4 GB RAM", "graphics": "Placă video integrată compatibilă DirectX 10", "storage": "800 MB" },
+      "images": { "cover": "sub-cetatea-uitata/cover.jpg", "banner": null, "screenshots": ["sub-cetatea-uitata/shot-1.jpg", "sub-cetatea-uitata/shot-2.jpg", "sub-cetatea-uitata/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "temnita-pixel",
+      "palette": ["#120e1a", "#3d2b4f", "#8a6f9e", "#ffb347"],
+      "artPrompts": {
+        "cover": "Vertical key art, detailed 16-bit pixel art: a knight, an alchemist and an archer standing at the top of a crumbling stone staircase that descends into a dark dungeon, torches on the walls, glowing relics floating in the depths, ruined castle walls above, palette of black plum, dusky violet, lavender stone and torch orange, limited palette pixel art, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game top-down dungeon screenshot, 16-bit pixel art: the knight swinging a sword at a group of skeleton guards in a stone room with spike traps and torch light, gold coins scattered on the floor, palette of black plum, dusky violet, lavender stone and torch orange, no text, no letters, no logos, no watermark",
+          "In-game top-down dungeon screenshot, 16-bit pixel art: the alchemist throwing an exploding potion at a giant slime boss in a flooded cavern room, bright orange splash effects, palette of black plum, dusky violet, lavender stone and torch orange, no text, no letters, no logos, no watermark",
+          "In-game camp screenshot, 16-bit pixel art: a small surface camp at night with a campfire, a blacksmith stall and a relic shrine, the three heroes resting before the next descent, palette of black plum, dusky violet, lavender stone and torch orange, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "coroana-de-cenusa",
+      "title": "Coroana de Cenușă",
+      "shortDescription": "RPG fantasy cu lupte tactice pe ture: reunește un regat destrămat, alege-ți aliații și apără tronul de o magie care mistuie totul.",
+      "description": "Regatul Valdora a ars într-o singură noapte, iar coroana a rămas fără moștenitor. Tu conduci ultima gardă regală și trebuie să decizi cine merită să domnească peste ce a mai rămas.\n\nExplorezi castele, sate și câmpuri de luptă, recrutezi personaje cu povești proprii și le conduci în bătălii tactice pe ture, unde terenul, înălțimea și ordinea acțiunilor contează. Între bătălii administrezi provizii, alianțe și loialitatea trupelor.\n\nDialogurile cu ramificații și consecințele lor pe termen lung fac ca două parcurgeri să arate foarte diferit. Campania principală depășește șaizeci de ore de joc.",
+      "priceCents": 24999,
+      "discountPercent": 0,
+      "developer": "Atelierul Vâlcan",
+      "publisher": "Editura Hora Digitală",
+      "releaseDate": "2025-12-11",
+      "genres": ["rpg", "strategie"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i5-11400 / AMD Ryzen 5 5600", "memory": "16 GB RAM", "graphics": "NVIDIA GeForce RTX 2060 Super / AMD Radeon RX 6600", "storage": "90 GB (SSD recomandat)" },
+      "images": { "cover": "coroana-de-cenusa/cover.jpg", "banner": null, "screenshots": ["coroana-de-cenusa/shot-1.jpg", "coroana-de-cenusa/shot-2.jpg", "coroana-de-cenusa/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "castel",
+      "palette": ["#1a1012", "#5a1e24", "#9c8b7a", "#ff7b29"],
+      "artPrompts": {
+        "cover": "Vertical key art, hand-painted digital painting: a battle-worn royal guard captain in dark plate armor holding a charred golden crown in one hand, a burned castle on a hill behind, embers and ash drifting in the wind, a banner with an abstract flame emblem, dramatic backlight from glowing ruins, palette of soot black, wine red, ash grey and ember orange, visible painterly brushstrokes, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game tactical battle screenshot, hand-painted 3D style: an isometric grid battlefield on a ruined castle courtyard, knights, archers and a fire mage positioned on different heights, highlighted movement tiles, palette of soot black, wine red, ash grey and ember orange, no text, no letters, no logos, no watermark",
+          "In-game dialogue scene, hand-painted 3D style: the guard captain and a cloaked noblewoman facing each other in a dim throne room lit by candles, a broken throne in the background, palette of soot black, wine red, ash grey and ember orange, no text, no letters, no logos, no watermark",
+          "In-game overworld map screenshot, hand-painted 3D style: a miniature kingdom map with castles, villages and burned forests, army tokens moving along roads, smoke rising from distant ruins, palette of soot black, wine red, ash grey and ember orange, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "abisul-tacut",
+      "title": "Abisul Tăcut",
+      "shortDescription": "Coboară cu un submersibil mic în adâncurile unui ocean necunoscut, unde lumina se termină și fiecare sunet poate fi un avertisment.",
+      "description": "Stația de cercetare Adânc-7 a încetat să mai transmită acum o săptămână. Ești trimis singur, cu un submersibil de două locuri, să afli ce s-a întâmplat la patru mii de metri sub suprafață.\n\nPilotezi prin canioane submarine, folosești sonarul ca să-ți desenezi harta și administrezi oxigenul, bateria și presiunea carenei. Lumina farurilor atrage atenția, iar întunericul te face vulnerabil în fața stâncilor.\n\nTensiunea vine din liniște, din ecourile sonarului și din creaturile uriașe care trec pe lângă tine fără să te observe. Din jurnalele echipajului reconstruiești, bucată cu bucată, ultimele zile ale stației.",
+      "priceCents": 7499,
+      "discountPercent": 0,
+      "developer": "Cerneală și Cod",
+      "publisher": "Cerneală și Cod",
+      "releaseDate": "2024-04-25",
+      "genres": ["horror", "aventura"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i5-8600K / AMD Ryzen 5 3500", "memory": "12 GB RAM", "graphics": "NVIDIA GeForce GTX 1070 Ti / AMD Radeon RX 5600", "storage": "25 GB" },
+      "images": { "cover": "abisul-tacut/cover.jpg", "banner": null, "screenshots": ["abisul-tacut/shot-1.jpg", "abisul-tacut/shot-2.jpg", "abisul-tacut/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "adancuri",
+      "palette": ["#020c14", "#0a3346", "#3aa6a0", "#c6ff6b"],
+      "artPrompts": {
+        "cover": "Vertical key art, dark stylized 3D render with volumetric light: a small round submersible with two headlights descending into a deep ocean trench, the beams revealing jagged rock walls, the faint outline of an enormous creature passing in the darkness beyond, drifting marine snow, palette of abyss black, deep petrol blue, teal and bioluminescent lime, subtle and eerie, not gory, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game cockpit view, dark stylized 3D: inside the submersible looking through a round viewport at a dark underwater canyon, a green sonar screen and dim gauges on the console, palette of abyss black, deep petrol blue, teal and bioluminescent lime, subtle and eerie, no text, no letters, no logos, no watermark",
+          "In-game exterior view, dark stylized 3D with volumetric light: the submersible approaching an abandoned deep-sea research station with flickering lights and broken cables, bioluminescent jellyfish drifting nearby, palette of abyss black, deep petrol blue, teal and bioluminescent lime, subtle and eerie, no text, no letters, no logos, no watermark",
+          "In-game tension scene, dark stylized 3D: the submersible hiding with lights off beside a rock wall while a gigantic glowing eye-like shape glides past in the distance, palette of abyss black, deep petrol blue, teal and bioluminescent lime, subtle and eerie, not gory, no text, no letters, no logos, no watermark"
+        ]
+      }
+    },
+    {
+      "slug": "padurea-licuricilor",
+      "title": "Pădurea Licuricilor",
+      "shortDescription": "Aventură narativă scurtă: o vulpe tânără și un licurici rătăcit traversează o pădure fermecată și rezolvă enigme blânde ca să ajungă acasă.",
+      "description": "Într-o seară de vară, un licurici se rătăcește de roiul lui și ajunge la vizuina unei vulpi tinere. Cei doi pornesc împreună prin pădure, spre lacul unde licuricii se adună o dată pe an.\n\nControlezi pe rând vulpea și licuriciul: vulpea sapă, sare și împinge obiecte, iar licuriciul luminează locurile ascunse și trezește plantele adormite. Enigmele se rezolvă doar prin colaborarea celor doi.\n\nJocul durează în jur de trei ore, nu are dialoguri scrise și se potrivește jucătorilor de orice vârstă. Poate fi jucat și în doi, pe același calculator.",
+      "priceCents": 1999,
+      "discountPercent": 0,
+      "developer": "Studioul Ciocârlia",
+      "publisher": "Studioul Ciocârlia",
+      "releaseDate": "2026-01-22",
+      "genres": ["aventura", "puzzle", "indie"],
+      "isFeatured": false,
+      "requirements": { "os": "Windows 10 (64 de biți)", "processor": "Intel Core i3-6100 / AMD Ryzen 3 1200", "memory": "4 GB RAM", "graphics": "NVIDIA GeForce GTX 650 / AMD Radeon HD 7750", "storage": "4 GB" },
+      "images": { "cover": "padurea-licuricilor/cover.jpg", "banner": null, "screenshots": ["padurea-licuricilor/shot-1.jpg", "padurea-licuricilor/shot-2.jpg", "padurea-licuricilor/shot-3.jpg"] },
+      "soundtrack": null,
+      "soundtrackMood": null,
+      "sceneStyle": "padure",
+      "palette": ["#0f1f1a", "#2f5d3a", "#8bc27a", "#fff27a"],
+      "artPrompts": {
+        "cover": "Vertical key art, soft hand-painted 2D storybook illustration: a small red fox sitting on a mossy log in a dark enchanted forest, looking up at a single glowing firefly hovering near its nose, giant ferns and mushrooms around, a path of faint lights leading into the distance, palette of night forest green, moss green, fresh leaf green and warm firefly yellow, gentle and cozy, no text, no letters, no logos, no watermark",
+        "banner": null,
+        "screenshots": [
+          "In-game side-view screenshot, soft hand-painted 2D storybook style: the fox pushing a hollow log across a stream to make a bridge while the firefly lights the way, glowing mushrooms on the bank, palette of night forest green, moss green, fresh leaf green and warm firefly yellow, no text, no letters, no logos, no watermark",
+          "In-game puzzle screenshot, soft hand-painted 2D storybook style: the firefly flying into a dark hollow tree and waking up sleeping flowers that open into a staircase of petals for the fox, palette of night forest green, moss green, fresh leaf green and warm firefly yellow, no text, no letters, no logos, no watermark",
+          "In-game ending scene, soft hand-painted 2D storybook style: a calm forest lake at night with thousands of fireflies reflected on the water, the fox and its firefly friend watching from the shore, palette of night forest green, moss green, fresh leaf green and warm firefly yellow, no text, no letters, no logos, no watermark"
+        ]
+      }
+    }
+  ]
+}

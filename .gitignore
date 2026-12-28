@@ -13,3 +13,7 @@ desktop.ini
 /*.sql
 *.zip
 .DS_Store
+/resources/img/
+/resources/audio/
+/.venv/
+__pycache__/
