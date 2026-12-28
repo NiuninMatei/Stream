@@ -13,3 +13,10 @@ desktop.ini
 /*.sql
 *.zip
 .DS_Store
+/resources/img/
+/resources/audio/
+/.venv/
+__pycache__/
+/resources/e2e/.profil-chrome/
+/resources/e2e/proba.png
+node_modules/
