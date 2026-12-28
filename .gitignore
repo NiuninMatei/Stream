@@ -17,3 +17,6 @@ desktop.ini
 /resources/audio/
 /.venv/
 __pycache__/
+/resources/e2e/.profil-chrome/
+/resources/e2e/proba.png
+node_modules/
