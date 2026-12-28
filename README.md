@@ -20,7 +20,7 @@ Tehnologii: PHP 8.2 fără framework, MySQL (MariaDB din XAMPP), HTML, CSS scris
 
 ## Instalare pe XAMPP
 
-Comenzile se rulează din folderul proiectului: folderul `Stream` din arhivă, după dezarhivare, ori depozitul clonat cu `git clone https://github.com/NiuninMatei/Stream.git`. Mai jos, `<calea-proiectului>` este calea completă a acestui folder.
+Comenzile se rulează din folderul proiectului: depozitul clonat cu `git clone https://github.com/NiuninMatei/Stream.git`, folderul `Stream-main` din arhiva ZIP descărcată de pe GitHub ori folderul `Stream` din arhiva predată. Mai jos, `<calea-proiectului>` este calea completă a acestui folder.
 
 1. Pornește **Apache** și **MySQL** din XAMPP Control Panel.
 2. Instalează dependențele (o singură dată, cere internet):
