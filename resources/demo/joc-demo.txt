@@ -1,0 +1,21 @@
+Titlul: Lumina Deltei
+Descrierea scurtă: Ghidează o barcă de lemn prin canalele Deltei Dunării și aprinde farurile stinse înainte de furtună.
+Descrierea: Lumina Deltei este o aventură liniștită despre un paznic de far care pornește într-o ultimă călătorie prin canalele Deltei.
+
+Fiecare far aprins deschide un nou braț de apă, cu sate pescărești, stuf înalt și păsări care își schimbă traseul după vreme.
+Prețul (lei): 59,99
+Reducerea (%): 15
+Dezvoltatorul: Studio Sulina
+Editorul: Editura Hora Digitală
+Data lansării: 2026-12-20
+Genuri: Aventură, Indie
+
+Sistemul de operare: Windows 10 (64 de biți)
+Procesorul: Intel Core i3-6100
+Memoria: 8 GB RAM
+Placa video: NVIDIA GeForce GTX 750 Ti / AMD Radeon R7 260X
+Spațiul de stocare: 6 GB
+
+Coperta (3:4): coperta-demo.jpg
+Recomandat pe pagina principală: nu
+Publicat în magazin: da
