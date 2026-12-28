@@ -126,10 +126,18 @@ Stream/
 ├── bin/                install.php (instalarea), build-seed.php (generarea datelor demo)
 ├── config/             routes.php (rutele), services.php (legăturile containerului)
 ├── database/           schema.sql, seed.sql
+├── docs/               documentația (descrisă sub arbore)
 ├── public/             rădăcina web: index.php, assets/ (CSS, JS, imagini, audio), uploads/
+├── resources/
+│   ├── demo/           valorile și coperta unui joc nou, pentru formularul „Adaugă un joc”, cu programul care a desenat-o
+│   ├── e2e/            proba.js: captura unei pagini în Chrome fără interfață (Node.js)
+│   ├── jocuri.json     catalogul: genurile și jocurile, cu textele lor
+│   └── *.py            imagini.py și muzica.py (generatoarele), valideaza_jocuri.py și planse.py (verificări), ai_flux.py (o probă cu un generator AI, nefolosită)
 ├── storage/logs/       jurnalul aplicației (app.log)
 └── tests/              testele PHPUnit (Unit/) și datele de test (Support/)
 ```
+
+Documentația are trei părți: [docs/specificatie.md](docs/specificatie.md) este specificația tehnică după care a fost scris codul, cu o anexă care spune unde diferă codul final; [docs/ghid.html](docs/ghid.html) este ghidul de studiu al proiectului, o singură pagină HTML (GitHub îi arată doar sursa, deci fișierul se descarcă și se deschide în browser); [docs/licente](docs/licente) conține verificările din spatele secțiunii „Autori, resurse și licențe”. Programul [docs/verifica_ghid.py](docs/verifica_ghid.py) (`python docs/verifica_ghid.py`, numai cu biblioteca standard) verifică dacă linkurile și fragmentele de cod din ghid și linkurile din acest README se potrivesc cu fișierele din depozit.
 
 Traseul unei cereri: `public/index.php` → `Application` → `Router` → verificarea CSRF și a accesului → `Controller` → `Service` (la acțiunile care modifică date; paginile de citire cer datele direct depozitelor) → `Repository` → `Model`; răspunsul este randat de `View` din `app/Views`.
 
@@ -163,29 +171,41 @@ Conturi: `jucator@stream.test` / `parola1234` (utilizator), `admin@stream.test` 
 | 10 | Git | [istoricul de commit-uri](https://github.com/NiuninMatei/Stream/commits/main), [ramurile](https://github.com/NiuninMatei/Stream/branches) `catalog`, `cont`, `comert`, `administrare`, unite în `main` ([graficul](https://github.com/NiuninMatei/Stream/network)) | [.gitignore](.gitignore), [.env.example](.env.example), [.gitattributes](.gitattributes) |
 | 10 | Clean Code | — | `declare(strict_types=1)`, clase `final`, constante în locul numerelor, metode scurte cu nume clare: [CheckoutService](app/Services/CheckoutService.php), [AuthService](app/Services/AuthService.php), [RefundPolicy](app/Support/RefundPolicy.php); cod comun o singură dată: [Controller](app/Controllers/Controller.php) |
 
-## Regenerarea datelor demo (opțional; cere catalogul, care nu e în depozit)
+## Regenerarea datelor demo (opțional)
 
-Pasul acesta nu face parte din instalare: `database/seed.sql`, imaginile și sunetele sunt deja în depozit. Scriptul de mai jos le regenerează dintr-un catalog JSON folosit la realizarea proiectului, care nu face parte din depozit, apoi copiază imaginile și sunetele în `public/assets`:
+Pasul acesta nu face parte din instalare: `database/seed.sql`, imaginile și sunetele sunt deja în depozit. Textele, prețurile și cerințele jocurilor vin din catalogul [resources/jocuri.json](resources/jocuri.json), imaginile sunt desenate de [resources/imagini.py](resources/imagini.py), iar fragmentele muzicale sunt sintetizate de [resources/muzica.py](resources/muzica.py); [bin/build-seed.php](bin/build-seed.php) scrie din catalog `database/seed.sql` și copiază imaginile și sunetele în `public/assets`.
+
+E nevoie de Windows (titlurile de pe coperți folosesc fontul Bahnschrift, livrat cu el), de Python 3.12 și, pentru instalarea bibliotecilor, de internet. Comenzile se rulează din folderul proiectului, după `composer install`, în `cmd` sau PowerShell (în Git Bash, cu `/` în loc de `\`):
 
 ```
-php bin/build-seed.php <cale/către/jocuri.json>
+python -m venv .venv
+.venv\Scripts\python -m pip install -r resources\requirements.txt
+.venv\Scripts\python resources\valideaza_jocuri.py
+.venv\Scripts\python resources\imagini.py catalog
+.venv\Scripts\python resources\muzica.py resources\audio
+php bin\build-seed.php resources\jocuri.json
 ```
 
-Fără argument, scriptul afișează modul de folosire și se oprește.
+Primele două pregătesc mediul Python, a treia verifică fișierul `jocuri.json`, a patra desenează cele 78 de imagini în `resources/img` (durează 4–5 minute), a cincea scrie cele 3 fișiere MP3 în `resources/audio`, iar ultima ia imaginile și sunetele din aceste două foldere, aflate lângă catalog. Fără argument, `build-seed.php` afișează modul de folosire și se oprește.
+
+Folderele `resources/img` și `resources/audio` nu sunt urmărite de Git, fiindcă ar dubla fișierele din `public/assets`. Când se schimbă numai texte din catalog, ele se pot umple fără Python, prin copierea folderelor din `public/assets/img/games`, respectiv a fișierelor din `public/assets/audio`. Cu versiunile din `resources/requirements.txt`, imaginile și sunetele regenerate au ieșit identice octet cu octet cu cele din depozit; cu alte versiuni ori pe alt procesor pot apărea diferențe mici, de rotunjire.
 
 ## Autori, resurse și licențe
 
-Autorul proiectului este Niunin Matei-Gabriel. Proiectul a fost scris cu asistentul AI Claude, dezvoltat de Anthropic, la cererea și sub îndrumarea autorului: autorul a ales tema și tehnologiile, a dat cerințele și a cerut corecturile, iar asistentul a proiectat aplicația și a scris codul, textele și resursele. Contribuția asistentului se vede în istoricul Git: commit-urile de cod au în mesaj rândul `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Rândul numește modelul Claude Fable 5.2, care a coordonat lucrul; o mare parte din cod, din texte și din resurse a fost scrisă de modelul Claude Opus 5.5, la indicațiile lui Claude Fable 5.2. Cele două commit-uri cu imaginile și fragmentele muzicale ale jocurilor (`3f45664` și `b039d04`) nu au acest rând, deși și aceste resurse sunt făcute de asistent (vezi tabelul). Istoricul a fost înregistrat de asistent la sfârșitul fiecărei etape de lucru, când schimbările etapei au fost împărțite în commit-uri pe subiecte; de aceea commit-urile apar grupate în timp.
+Autorul proiectului este Niunin Matei-Gabriel. Proiectul a fost scris cu asistentul AI Claude, dezvoltat de Anthropic, la cererea și sub îndrumarea autorului: autorul a ales tema și tehnologiile, a dat cerințele și a cerut corecturile, iar asistentul a proiectat aplicația și a scris codul, textele și resursele. Contribuția asistentului se vede în istoricul Git: commit-urile de cod ale aplicației au în mesaj rândul `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Rândul numește modelul Claude Fable 5.2, care a coordonat lucrul; o mare parte din cod, din texte și din resurse a fost scrisă de modelul Claude Opus 5.5, la indicațiile lui Claude Fable 5.2. Commit-urile din 28 decembrie 2026 au adăugat `docs/` și `resources/` fără să schimbe aplicația (versiunea predată este commit-ul `e5a6e6c`) și au rândul `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. Cele două commit-uri cu imaginile și fragmentele muzicale ale jocurilor (`3f45664` și `b039d04`) și cel cu coperta demonstrativă din `resources/demo` nu au un asemenea rând, deși și aceste resurse sunt făcute de asistent (vezi tabelul). Istoricul a fost înregistrat de asistent la sfârșitul fiecărei etape de lucru, când schimbările etapei au fost împărțite în commit-uri pe subiecte; de aceea commit-urile apar grupate în timp.
 
 ### Ce conține depozitul
 
 | Resursa | Autorul | Cum a fost făcută | Licență ori termeni |
 |---|---|---|---|
 | Codul sursă (PHP, SQL, HTML, CSS, JavaScript, testele) | Claude (asistent AI, Anthropic), la cererea și sub îndrumarea autorului proiectului | scris direct | starea licenței e descrisă mai jos; nu conține cod preluat de la terți |
-| Textele: jocurile, studiourile și editorii fictivi, recenziile și conturile demo, textele interfeței | Claude (asistent AI, Anthropic) | scrise direct; `database/seed.sql` este generat din ele de `bin/build-seed.php` | text original; numele reale din cerințele de sistem (Windows, Intel Core, AMD Ryzen și Radeon, NVIDIA GeForce) sunt mărci ale deținătorilor lor, folosite doar ca să numească componentele |
+| Textele: jocurile, studiourile și editorii fictivi, recenziile și conturile demo, textele interfeței | Claude (asistent AI, Anthropic) | scrise direct; `database/seed.sql` este generat din ele de `bin/build-seed.php` | text original; numele reale din cerințele de sistem (Windows, Intel Core, AMD Athlon, FX, A8, Ryzen și Radeon, NVIDIA GeForce, DirectX și OpenGL) sunt mărci ale deținătorilor lor, folosite doar ca să numească componentele |
 | Imaginile jocurilor: 18 coperți, 54 de capturi și 6 bannere (`public/assets/img/games`) | Claude (asistent AI, Anthropic) | desenate procedural de un program scris pentru acest proiect, în Python, cu NumPy și Pillow; titlurile de pe coperți sunt scrise cu fontul Bahnschrift (Microsoft Corporation), livrat cu Windows | fără imagini, texturi ori fotografii terțe; fișierul fontului nu este în depozit. Pagina Microsoft „Font redistribution FAQ” tratează crearea de fișiere grafice ca pe tipărire și permite includerea în aplicații a imaginilor JPEG cu text făcute cu fonturile Windows, cu condiția ca produsul folosit să nu fie licențiat anume pentru uz casnic, de student ori necomercial (imaginile au fost făcute pe Windows 11 Pro) |
 | Sigla și faviconul (`public/assets/img/favicon.svg`, `app/Views/partials/logo.php`) | Claude (asistent AI, Anthropic) | SVG scris direct, ca text | fără resurse terțe |
 | Fragmentele muzicale: 3 fișiere MP3 (`public/assets/audio`) | Claude (asistent AI, Anthropic) | compuse notă cu notă și sintetizate de un program scris pentru acest proiect, în Python, cu NumPy; codate MP3 cu lameenc (codorul LAME) | fără eșantioane ori resurse terțe; licența LGPL a lameenc și a LAME privește codorul, nu sunetul produs |
+| Catalogul jocurilor (`resources/jocuri.json`) și programele ajutătoare: cele în Python din `resources`, `docs/verifica_ghid.py` și `resources/e2e/proba.js` | Claude (asistent AI, Anthropic), la cererea și sub îndrumarea autorului proiectului | scrise direct; `resources/e2e/package-lock.json` este generat de npm. Câmpul `artPrompts` din catalog păstrează descrieri în engleză, scrise la început pentru un generator AI de imagini, încercat cu `resources/ai_flux.py`: `imagini.py` nu le citește și nicio imagine din depozit nu provine din ele | starea licenței e descrisă mai jos; nu conțin cod preluat de la terți |
+| Kitul de demonstrație: valorile și coperta unui joc fictiv (`resources/demo`) | Claude (asistent AI, Anthropic) | valorile sunt scrise direct; coperta este desenată de `coperta-demo.py`, cu Python și Pillow, iar textul de pe ea este scris cu fonturile Segoe UI și Segoe UI Bold (Microsoft Corporation), livrate cu Windows | fără imagini, texturi ori fotografii terțe; fișierele fonturilor nu sunt în depozit, iar pentru textul scris cu ele e valabil ce spune rândul cu imaginile jocurilor |
+| Documentația (`docs`) | Claude (asistent AI, Anthropic), la cererea și sub îndrumarea autorului proiectului | scrisă direct, în Markdown și HTML; fragmentele de cod din ea sunt ale acestui proiect | text original |
 | Pictogramele și fonturile paginii | Claude (asistent AI, Anthropic), pentru markup și CSS; fonturile cu care se afișează textul și caracterele Unicode sunt cele instalate pe dispozitivul vizitatorului și aparțin deținătorilor lor | pictogramele sunt caractere Unicode (‹ › ▶ ❚❚) și forme desenate în CSS; textul folosește fonturile de sistem ale vizitatorului, din lista declarată în `public/assets/css/base.css` | depozitul nu conține fișiere de fonturi ori de pictograme |
 
 ### Programe și biblioteci folosite
@@ -206,7 +226,8 @@ Autorul proiectului este Niunin Matei-Gabriel. Proiectul a fost scris cu asisten
 | Pillow 13.0.0, cu FreeType 2.14.3 și libjpeg-turbo 3.2.0 incluse în pachet | desenul, randarea titlurilor (FreeType) și codarea JPEG (libjpeg-turbo) | MIT-CMU (Pillow); FreeType License ori GNU GPL v2, la alegere (FreeType); licența IJG și BSD-3-Clause (libjpeg-turbo) | Jeffrey 'Alex' Clark și contribuitorii (Pillow, pe baza PIL: Secret Labs AB, Fredrik Lundh); The FreeType Project (David Turner, Robert Wilhelm, Werner Lemberg); D. R. Commander și contribuitorii (libjpeg-turbo), pe baza codului Independent JPEG Group |
 | lameenc 1.9.0, cu codorul LAME 4.0 inclus | codarea MP3 a fragmentelor muzicale | LGPL-3.0-or-later (lameenc); GNU Library General Public License, versiunea 2 (LAME, după fișierul COPYING din sursele LAME) | Chris Staite (lameenc); dezvoltatorii proiectului LAME |
 | fontul Bahnschrift 2.07 | titlurile de pe coperți | font Microsoft livrat cu Windows, folosit după termenii Microsoft | Microsoft Corporation (designer Aaron Bell) |
+| fonturile Segoe UI și Segoe UI Bold | textul de pe coperta demonstrativă și din planșele de control | fonturi Microsoft livrate cu Windows, folosite după termenii Microsoft | Microsoft Corporation |
 
-Niciunul dintre aceste programe nu este inclus în depozit: mediul de rulare (XAMPP, cu PHP, Apache, MariaDB și phpMyAdmin) se instalează separat, dependențele Composer se instalează cu `composer install` în folderul `vendor/`, care nu este urmărit de Git, iar uneltele de generare (Python, bibliotecile lui, programele de desen și de sinteză și fontul) nu fac parte din depozit. Pentru verificări s-au mai folosit puppeteer-core 26.2.0 (Apache-2.0), rulat cu Node.js 26.13.0 (MIT), împreună cu Google Chrome, și miniaudio 1.73 (MIT), care a decodat MP3-urile la măsurarea nivelului sonor; ele nu au produs nimic din depozit.
+Niciunul dintre aceste programe nu este inclus în depozit: mediul de rulare (XAMPP, cu PHP, Apache, MariaDB și phpMyAdmin) se instalează separat, dependențele Composer se instalează cu `composer install` în folderul `vendor/`, care nu este urmărit de Git, iar Python, bibliotecile lui și fonturile Bahnschrift și Segoe UI nu fac parte din depozit. Programele de desen și de sinteză, scrise pentru acest proiect, sunt în `resources`. Pentru verificări s-au mai folosit puppeteer-core 26.2.0 (Apache-2.0), rulat cu Node.js 26.13.0 (MIT), împreună cu Google Chrome, și miniaudio 1.73 (MIT), care a decodat MP3-urile la măsurarea nivelului sonor; ele nu au produs nimic din depozit, în afară de `resources/e2e/package-lock.json`, scris de npm, care vine cu Node.js.
 
 Depozitul nu conține cod, imagini, sunete ori fonturi preluate de la terți, iar aplicația nu încarcă nimic din afara ei (nici CDN, nici fonturi web). Nicio imagine și niciun sunet nu provine de la un generator AI de imagini ori de muzică. Despre licența proiectului însuși: depozitul nu conține un fișier de licență și nu acordă o licență de reutilizare, iar în `composer.json` câmpul `license` are valoarea `proprietary`.
